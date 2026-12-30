@@ -36,9 +36,11 @@ exec((P/'bumper.inc').read_text(encoding='utf-8-sig'))
 exec((P/'corners.inc').read_text(encoding='utf-8-sig'))
 exec(suffix)
 exec((P/'lamps.inc').read_text(encoding='utf-8-sig'))
-extras=source(src,"for s in sides:\n    block('Headlight trim'", "group('05")
-extras=extras[:extras.index('    # Recessed wraparound indicators')]+'    front_indicator(s)\n'+extras[extras.index('    for y in seq(.581,'):]
-exec('\n'.join(l for l in extras.splitlines() if not l.strip().startswith(("block('Headlight trim'","block('Bumper • brake duct'","block('Bumper • corner vent'"))))
+for s in sides:
+    for y,r in [(.497,.076),(.674,.083)]:
+        lamp('Main',-2.041,s*y,.629,r)
+    front_indicator(s)
+exec(source(src,"rod('Towing hook • base'", "group('05"))
 collection=bpy.data.collections[nose]
 exec(source(src,'    groups={}\n    for o in collection.objects:', 'sc.frame_start=1').replace('    groups={}', 'if True:\n    groups={}'))
 sc.frame_set(1)

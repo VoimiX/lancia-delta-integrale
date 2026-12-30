@@ -61,6 +61,16 @@ for s in sides:
             return V((face+.0028*sin(q*pi*.64)+d,s*mix(inside,edge-radius,q),z))
         angle=(u-.7)/.3*pi*.5
         return V((face+.0028*sin(.64*pi)-radius+(radius+d)*cos(angle),s*(edge-radius+(radius+d)*sin(angle)),z))
+    # Close the exposed cut edge between the top of the lens and hatch.
+    # The return runs under the tailgate skin and meets the quarter panel
+    # at the same height stations as the last row of the painted side.
+    def lamp_corner(z,a):
+        outer=sy(1.769,z)
+        reach=blend(z,[(.767,.0138),(.801,.0138),(.814,.009),(.829,.0004)])
+        return (1.769+reach*sin(a),s*mix(.708,outer,cos(a)),z)
+    levels=sorted(set([.767,.778,.79,.80,.81]+[round(shoulder(1.769)-k,6)
+                      for k in (.041,.031,.023,.016,.009,.005,.002,0)]))
+    grid('Quarter • lamp return',levels,seq(0,pi/2,18),lamp_corner,white,ex+s*ey)
     # Gasket follows the angular edge on the hatch and returns around the quarter panel.
     params=seq(0,.7,24)+seq(.7,1,32)[1:]
     for z in [.491,.767]:

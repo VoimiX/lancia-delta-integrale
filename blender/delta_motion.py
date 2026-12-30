@@ -200,30 +200,81 @@ def blend(x,keys):
             t=(x-a)/(b-a)
             return mix(u,v,t*t*(3-2*t))+t*(1-t)*(b-a)*((1-t)*slope(i)-t*slope(i+1))
 def shoulder(x):
-    return blend(x,[(-2.01,.739),(-1.945,.764),(-1.61,.799),(-1.16,.831),(-.794,.853),(.5,.862),(1.19,.867),(1.635,.861),(1.774,.815)])
+    return blend(x,[(-2.01,.739),(-1.945,.764),(-1.61,.799),(-1.16,.831),(-.794,.853),(.5,.862),(1.19,.867),(1.585,.857),(1.769,.829)])
 def base(x):
-    return blend(x,[(-2.05,.702),(-1.96,.777),(-1.83,.794),(-1.4,.801),(-.8,.797),(-.4,.795),(.5,.795),(.87,.799),(1.4,.794),(1.68,.78),(1.79,.738)])
+    return blend(x,[(-2.05,.702),(-1.96,.777),(-1.83,.794),(-1.4,.801),(-.8,.797),(-.4,.795),(.5,.795),(.87,.799),(1.4,.794),(1.66,.784),(1.769,.778)])
 def wide(x):
-    return blend(x,[(-2.05,.0),(-1.972,.022),(-1.9,.065),(-1.685,.086),(-1.1,.089),(-.907,.082),(-.849,.066),(-.814,.009),(-.794,0),(.476,0),(.535,.004),(.596,.043),(.795,.081),(1.23,.092),(1.52,.083),(1.69,.06),(1.78,.008)])
+    return blend(x,[(-2.05,.0),(-1.972,.022),(-1.9,.065),(-1.685,.086),(-1.1,.089),(-.907,.082),(-.849,.066),(-.814,.009),(-.794,0),(.476,0),(.535,.002),(.635,.018),(.79,.055),(.95,.080),(1.2,.092),(1.44,.085),(1.61,.068),(1.72,.043),(1.769,.019)])
+def rear_fold(x):
+    # The upper fold starts below the rear handle and runs into the amber lens.
+    return .695-.059*clamp((x-.92)/.849)
+def fold_height(x):
+    return .017+.020*clamp(wide(x)/.092)
+def soft_ramp(z,r):
+    # Straight sheet between two small tangent bends.
+    if z<=-r:return 0
+    if z>=r:return z
+    return (z+r)**2/(4*r)
+def flare_width(x,z):
+    h=fold_height(x)
+    u=rear_fold(x)-z
+    flare=(soft_ramp(u+h,.010)-soft_ramp(u,.006))/h
+    draw=blend(u,[(0,1),(.085,.986),(.20,.946),(.34,.83),(.53,.59)])
+    return wide(x)*flare*draw
 def sy(x,z):
     t=shoulder(x)-z
     width=base(x)+ler(z,[(.14,-.049),(.258,-.02),(.466,0),(.483,.001),(.49,.004),(.501,.004),(.51,-.001),(.67,-.003),(.92,-.026)])
-    return width+wide(x)*blend(t,[(0,.02),(.058,.30),(.101,.83),(.128,.975),(.165,1),(.361,.97),(.53,.87),(.7,.62)])+blend(t,[(0,-.026),(.008,-.012),(.021,-.004),(.041,0)])
+    lip=blend(t,[(0,-.026),(.008,-.012),(.021,-.004),(.041,0)])
+    if x<=.476:
+        return width+wide(x)*blend(t,[(0,.02),(.058,.30),(.101,.83),(.128,.975),(.165,1),(.361,.97),(.53,.87),(.7,.62)])+lip
+    # Keep the area behind the handle nearly flat. The flare begins below it.
+    panel=width+lip+flare_width(x,z)
+    # Return the panel to the rubber seat of the vertical rear lamp.
+    seat=.771-.013*clamp((z-.491)/.276)
+    return mix(panel,seat,blend(x,[(1.721,0),(1.754,.31),(1.769,1)])*blend(z,[(.422,0),(.483,1),(.768,1),(.823,0)]))
 def sidept(x,z,s,o=0):return (x,s*(sy(x,z)+o),z)
-def suv(x,z,s):return ((x+2.1)/4 if s==-1 else (1.9-x)/4,(z-.15)/1.23)
+def suv(x,z,s):
+    if x>.65:
+        # Unfold some of the distance across the bends into the side artwork.
+        # The top edge stays in register with the pillar on both sides.
+        amount=blend(x,[(.65,0),(.96,.72),(1.34,1)])
+        if x<1.17:amount*=blend(z,[(.56,0),(.65,1)])
+        lip=blend(shoulder(x)-z,[(0,0),(.008,.010),(.02,.015),(.049,.018)])
+        x-=amount*.64*(lip+flare_width(x,z))
+    return ((x+2.1)/4 if s==-1 else (1.9-x)/4,(z-.15)/1.23)
 def arch(x):
     u=min(abs(x-a) for a in axles)
     if u>R+.012:return .179
     if u>R:return mix(zc,.179,(u-R)/.012)
     return zc+sqrt(max(0,R**2-u*u))
+def rear_arch_limit(z,r=R,hub=zc,x=axles[1]):
+    if z<hub:return x+r+.012*(hub-z)/(hub-.179)
+    return x+sqrt(max(0,r*r-(z-hub)**2))
+def body_stations(radius=R):
+    stations=seq(-1.98,1.769,280)[:-1]+seq(1.712,1.769,16)
+    stations+=[-1.95,-1.908,-1.9,-.908,-.849,-.835,-.814,-.794,-.758,.115,
+               .476,.535,.596,.92,1.286,rear_arch_limit(.482),1.67,1.721,1.726,1.754]
+    stations+=[a+s*(radius+b) for a in axles for s in sides for b in [0,.006,.012,.014]]
+    stations+=[a+radius*cos(t) for a in axles for t in seq(.01,pi-.01,88)]
+    return sorted(set(stations))
 def sideDecal(s):return tex['left' if s==-1 else 'right']
 group('01   /   Bodywork')
-xs=sorted(set(seq(-1.98,1.769,280)+[-.758,.115]+[-1.95,-1.908,-1.9,-.908,-.849,-.835,-.814,-.794,.476,.535,.596,1.67,1.726]+[a+s*(R+b) for a in axles for s in sides for b in [0,.006,.012,.014]]+[a+R*cos(t) for a in axles for t in seq(.01,pi-.01,88)]))
+xs=body_stations()
 for s in sides:
     verts=[];uv=[];fs=[]
     for idx,x in enumerate([x for x in xs if x<=-.758 or x>=.115]):
         top=shoulder(x);bot=arch(x)
+        if x>axles[1]:bot=max(bot,.482)
         zs=[bot]+[max(bot+.0001,z) for z in [.26,.372,.465,.482,.49,.501,.51,.57,.631]]+[top-k for k in [.162,.14,.128,.116,.107,.099,.085,.075,.062,.051,.041,.031,.023,.016,.009,.005,.002,0]]
+        if x>.476:
+            # Follow both bends with continuous rows, including the last
+            # few millimetres of the return beside the lamp gasket.
+            fold=rear_fold(x)
+            zs=[bot,.26,.372,.422,.465,.482,.49,.501,.51,.57,fold-.038]
+            zs.extend(fold+d for d in (-.016,-.009,-.006,-.004,-.002,0,.002,.004,.006,.009))
+            zs.extend(fold+fold_height(x)+d for d in (-.010,-.006,-.003,0,.003,.006,.010,.018,.034))
+            zs.extend([.753,.767,.778,.79,.80,.81])
+            zs.extend(top-k for k in (.041,.031,.023,.016,.009,.005,.002,0))
         zs=sorted(set(round(z,6) for z in zs if z>=bot-.000001))
         zs=[z for z in zs if z>bot+.0002]
         zs=[bot]+zs
@@ -250,10 +301,16 @@ for s in sides:
         cyl('Arch • light trap',(cx,.589*s,zc+.044),ey,.302,.04,deep,56)
     block('Sill • aero extension',(-.031,s*.785,.206),(1.696,.079,.104),white,.023)
     block('Sill • return',(-.031,s*.785,.165),(1.66,.08,.019),blk)
-    def seam(points,th=.0032):
-        ps=[(mix(x,X,t),mix(z,Z,t)) for (x,z),(X,Z) in zip(points,points[1:]) for t in seq(0,1,14)[:-1]]+[points[-1]]
-        line('Shut line',[sidept(x,z,s,.0003) for x,z in ps],th,gap,7)
-    seam([(.115,.258),(.523,.253),(.576,.267),(.866,.501),(.963,.556),(.98,.826),(.973,.857)])
+    def seam(points,th=.0026):
+        # Trace the door gap right up to the waist seal. Sample the bends
+        # closely so the seam follows the sheet rather than bridging it.
+        ps=[]
+        for (x,z),(X,Z) in zip(points,points[1:]):
+            count=max(1,math.ceil(math.hypot(X-x,Z-z)/.0035))
+            ps.extend((mix(x,X,t),mix(z,Z,t)) for t in seq(0,1,count)[:-1])
+        line('Shut line',[sidept(x,z,s,-.00015) for x,z in ps+[points[-1]]],th,gap,8)
+    seam([(.115,.258),(.523,.253),(.576,.267),(.866,.501),(.960,.554),
+          (.964,.561),(.980,.826),(.973,shoulder(.973))])
     # Boxed door posts, threshold and inner weather seal
     for xx in [-.76,.116]:
         block('Jamb', (xx+(-.017 if xx<0 else .017),s*.711,.55),(.046,.066,.589),white,.012)
@@ -469,7 +526,8 @@ def sidePatch(n,s,L,U,a,b,m,o=0,paint=False):
     def f(k,t):
         x=mix(L(t),U(t),k)
         return ws(x,t,s,o)
-    grid(n,seq(0,1,24),ts,f,m,ey*s,(lambda k,t:suv(f(k,t)[0],f(k,t)[2],s)) if paint else None)
+    steps=[(x-L(0))/(U(0)-L(0)) for x in body_stations() if L(0)<x<U(0)] if paint else seq(0,1,24)[1:-1]
+    grid(n,[0]+steps+[1],ts,f,m,ey*s,(lambda k,t:suv(f(k,t)[0],f(k,t)[2],s)) if paint else None)
 def winEdge(s,L,U,a,b,r,m,offset):
     path=[ws(L(t),t,s,offset) for t in seq(a,b,22)]+[ws(x,b,s,offset) for x in seq(L(b),U(b),22)[1:]]+[ws(U(t),t,s,offset) for t in seq(b,a,22)[1:]]+[ws(x,a,s,offset) for x in seq(U(a),L(a),22)[1:-1]]
     line('Window seal',path,r,m,10,True)
@@ -677,7 +735,6 @@ for s in sides:
     block('Headlight trim',(-2.003,s*.596,.624),(.063,.391,.215),blk,.024)
     for y,r in [(.497,.076),(.674,.083)]:lamp('Main',-2.041,s*y,.629,r)
     block('Bumper • brake duct',(-2.046,s*.541,.423),(.019,.25,.095),blk,.008)
-    for y in seq(.431,.652,8):block('Brake duct • grille',(-2.059,s*y,.424),(.009,.004,.081),steel,.001)
     # Recessed wraparound indicators with a continuous rounded lens
     def indicator(u,z,d):
         if u<.35:return (-2.052-d,s*mix(.665,.748,u/.35),z)
@@ -693,16 +750,13 @@ for s in sides:
         rod('Signal • side seal',indicator(t,.372,.009),indicator(t,.476,.009),.004,blk)
     block('Bumper • corner vent',(-2.046,s*.635,.276),(.023,.132,.11),al,.011)
 
-    for y in seq(.581,.69,6):block('Screen',(-2.059,s*y,.278),(.008,.006,.094),white,.002)
-    for z in seq(.23,.326,6):block('Screen',(-2.06,s*.636,z),(.009,.122,.006),white,.002)
 rod('Towing hook • base',(-2.01,.473,.187),(-2.151,.473,.187),.013,red)
 ring('Towing hook',(-2.172,.473,.186),ey,.034,.01,red)
 
 group('05   /   Tailgate and rear bumper')
 block('Tailgate', (1.711,0,.583),(.145,1.495,.489),white,.026)
 grid('Hatch • lower edge',seq(-1,1,55),[0,1],lambda u,t:(1.769+.015*(1-t),u*wy(back(0),0),mix(.753,screen(1,0,u)[2],t)),white,ex)
-block('Bumper • rear',(1.738,0,.342),(.252,1.654,.268),white,.055)
-block('Rear • skirt',(1.738,0,.235),(.198,1.506,.101),white,.026)
+exec((P/'rear_bumper.inc').read_text(encoding='utf-8-sig'))
 block('Rear • black trim',(1.751,0,.473),(.175,1.575,.019),blk)
 block('Tail panel',(1.791,0,.642),(.032,1.512,.259),blk,.011)
 block('Registration recess',(1.81,0,.621),(.021,.634,.19),deep)

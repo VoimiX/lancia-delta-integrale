@@ -84,6 +84,55 @@ for y,z in [(.09,.42),(-.09,.42),(.101,.299),(-.101,.299),(.51,.43),(-.51,.43),(
     x,mat=trace(y,z)
     print('Bumper',y,z,x,mat)
     assert x> -2.02
+# Both front inserts sit behind the bumper. Probe the fitting separately
+# from the indicator, and pass rays between the actual screen wires.
+for side in (-1,1):
+    for i in range(9):
+        x,mat=trace(side*(.431+.221*i/8),.424)
+        assert x> -2.046,(side,i,x,mat)
+    for y,z,material,depth in [(.568,.423,'Nickel',-2.0312),
+                                (.568,.444,'Aluminium',-2.0164),
+                                (.604,.423,'ABS • satin',-2.0412),
+                                (.651,.400,'Recess',-2.0414),
+                                (.651,.446,'Recess',-2.0414)]:
+        x,mat=trace(side*y,z)
+        assert mat==material and abs(x-depth)<.0008,(side,y,z,x,mat)
+    for start,stop,z,front,back in [(.435,.503,.412,-2.015,-1.991),
+                                    (.614,.641,.409,-2.032,-2.012),
+                                    (.590,.684,.252,-2.035,-2.016)]:
+        hits=[trace(side*(start+i*(stop-start)/160),z)[0] for i in range(161)]
+        assert min(hits)>front-.002 and abs(min(hits)-front)<.002,(side,start,min(hits))
+        assert sum(x>back for x in hits)>65,(side,start,max(hits))
+print('Recessed bumper inserts and open wire screens checked on both sides')
+
+def quarter_width(side,x,z):
+    hit,pos,n,idx,obj,mat=scene.ray_cast(dg,Vector((x,side*1.1,z)),Vector((0,-side,0)),distance=.45)
+    assert hit,(side,x,z)
+    return abs(pos.y)
+
+# The upper sheet is nearly flat. Most of the flare is carried by a narrow
+# sloping shelf, which continues into the upright portion of the rear lamp.
+for x in (1.01,1.105,1.18,1.27,1.36,1.495,1.61,1.705):
+    z=.695-.059*(x-.92)/.849
+    widths=[]
+    for side in (-1,1):
+        profile=[quarter_width(side,x,z+offset) for offset in (-.009,.008,.021,.047,.095)]
+        lower,outer,mid,inner,waist=profile
+        assert lower>outer>mid>inner>waist and lower-inner>.045 and inner-waist<.008,(side,x,profile)
+        widths.append(profile)
+    assert max(abs(u-v) for u,v in zip(*widths))<.0002,(x,widths)
+for side in (-1,1):
+    for z in (.499,.552,.635,.707,.763,.778,.79,.80,.81):
+        a=quarter_width(side,1.768,z)
+        b=quarter_width(side,1.771,z)
+        assert abs(a-b)<.006,(side,z,a,b)
+    # Only the white bumper should be visible under the joint, up to each wheel arch.
+    for x,z in ((1.57,.428),(1.618,.326),(1.685,.23),(1.735,.196)):
+        hit,pos,n,idx,obj,mat=scene.ray_cast(dg,Vector((x,side*1.1,z)),Vector((0,-side,0)),distance=.45)
+        assert hit,(side,x,z)
+        finish=obj.data.materials[obj.data.polygons[idx].material_index].name
+        assert finish=='Enamel / tail',(side,x,z,finish)
+print('Both quarter profiles, lamp surrounds and white bumper returns checked')
 print('Clearances OK')
 print('Assembly check')
 assert len(d['images'])>=15

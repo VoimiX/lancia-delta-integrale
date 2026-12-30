@@ -4,7 +4,7 @@
 
 [![Open the interactive 3D viewer showing Martini Racing’s Lancia Delta No. 4 and its controls](previews/hero_2.png)](https://voimix.github.io/lancia-delta-integrale/)
 
-**Polygon count** · **625,872 faces** in Blender and **1,233,574 triangles** in the GLB and browser viewer, excluding the studio.
+**Polygon count** · **658,991 faces** in Blender and **1,286,712 triangles** in the GLB and browser viewer, excluding the studio.
 
 **All improvements are welcome!** Feel free to suggest changes or submit a pull request.
 
@@ -16,7 +16,7 @@ The 3D geometry was built from scratch in Blender. The [first Python script](ble
 
 ## Explore the car
 
-Click the preview above to open the car in a WebGL 2 browser. Drag to rotate and use the scroll wheel or pinch to zoom. Try the [cockpit mirror](https://voimix.github.io/lancia-delta-integrale/#mirror) or [front fender](https://voimix.github.io/lancia-delta-integrale/#fender) for a closer look.
+Click the preview above to open the car in a WebGL 2 browser. Drag to rotate and use the scroll wheel or pinch to zoom. Jump to the [front bumper](https://voimix.github.io/lancia-delta-integrale/#bumper), [rear quarter](https://voimix.github.io/lancia-delta-integrale/#quarter) or [cockpit mirror](https://voimix.github.io/lancia-delta-integrale/#mirror).
 
 For offline use, save `model/Delta-Integrale-Martini.html` and open it locally. This single file includes the car, textures and viewer. If your browser displays the HTML source, save it with the `.html` extension.
 
@@ -30,8 +30,10 @@ For offline use, save `model/Delta-Integrale-Martini.html` and open it locally. 
 | **Details → Left mirror** or **Right mirror** | Open the door while watching the reflection. Close views use live reflections. Distant views use the studio environment. |
 | **Details → Mirror housing**, **Mirror bracket** and **Windshield** | Inspect the exterior fairing and both sides of the rearview mirror mounting. |
 | **Details → Front fender** | Follow the seam from the hood around the headlight surround, then raise the hood. |
+| **Details → Bumper inlets** | Look through the wire screen beside the indicator. Click the amber lens to start the hazards. |
+| **Details → Rear quarter** | Follow the crease above the rear wheel to the taillight. Click its amber lens to stop the hazards. |
 
-The file also accepts view shortcuts. Append `#housing`, `#left-mirror`, `#right-mirror`, `#mirror`, `#bracket`, `#windshield`, `#fender`, `#panel` or `#console` to the online or local viewer URL.
+For a direct link to a detail, append `#housing`, `#left-mirror`, `#right-mirror`, `#mirror`, `#bracket`, `#windshield`, `#fender`, `#bumper`, `#quarter`, `#panel` or `#console` to the online or local viewer URL.
 
 ## Files
 
@@ -41,7 +43,7 @@ The file also accepts view shortcuts. Append `#housing`, `#left-mirror`, `#right
 | [model/Delta-Integrale-Martini.glb](model/Delta-Integrale-Martini.glb) | glTF 2.0 car with embedded textures and separate `Door_L`, `Door_R` and `Bonnet` clips. |
 | [blender](blender) | Mesh, material and animation generators, editable livery scripts, base textures and finished paint maps. |
 | [viewer](viewer) | Three.js viewer, controls, live mirror reflections, lighting and build scripts for the website and offline file. |
-| [previews](previews) | [Viewer screenshot](previews/hero_2.png) and Blender Cycles renders of the [exterior](previews/hero.png) and [cockpit](previews/driver.png). |
+| [previews](previews) | [Original viewer screenshot](previews/hero_2.png) and Blender Cycles renders of the [exterior](previews/hero.png) and [cockpit](previews/driver.png). |
 | [model/README.txt](model/README.txt) | Русская инструкция, источники и оговорки о точности реконструкции. |
 
 In Blender the panels are closed at frame 1, open from frames 19 through 60 and closed again at frame 78. The HTML viewer adds mouse and touch controls, lights, flashing indicators and real-time reflections. The gearbox and pedals are static.
@@ -49,6 +51,11 @@ In Blender the panels are closed at frame 1, open from frames 19 through 60 and 
 ## Reference notes
 
 The cockpit layout draws on [Monte-Carlo on-board footage](https://www.dailymotion.com/video/xbjbdg) at 00:32–00:44 and a [second Group A car](https://www.lmpcars.com/2010/04/24/lancia-delta-integrale-gra/). The engine bay, instrument readings and sponsor placements include approximations. The chips, scuffs and small dents are artistic details.
+
+| [Front bumper inlets](https://voimix.github.io/lancia-delta-integrale/#bumper) | [Rear quarter](https://voimix.github.io/lancia-delta-integrale/#quarter) |
+| --- | --- |
+| [![Wire screen and round fitting beside the amber indicator](previews/bumper.png)](https://voimix.github.io/lancia-delta-integrale/#bumper) | [![Rear quarter crease and the joint above the white bumper](previews/rearQuarter.png)](https://voimix.github.io/lancia-delta-integrale/#quarter) |
+| The [stage photo](https://www.girardoarchive.com/item/en/1/767993/Rally%20Montecarlo%20Monte%20Carlo%20%28MC%29%2023-28%2001%201992) and [podium photo](https://www.girardoarchive.com/item/en/1/767989/Rally%20Montecarlo%20Monte%20Carlo%20%28MC%29%2023-28%2001%201992) show the inserts on No. 4. A [close-up of another Group A Delta](https://www.lmpcars.com/image/img_0477.jpg) helped with the mesh and the circular fitting. The depth, fasteners and wire spacing are estimates. | The [rear view of No. 4](https://www.girardoarchive.com/item/en/1/767991/Rally%20Montecarlo%20Monte%20Carlo%20%28MC%29%2023-28%2001%201992) shows how the crease runs into the taillight and where the stripes end. A [second car photographed from the side](https://images.collectingcars.com/019963/DSC09091.jpg?w=1920&q=75) helped with the shape of the wheel arch and the bumper joint. The panel profiles are approximate. |
 
 | Exterior mirror | Rearview mirror |
 | --- | --- |
@@ -94,8 +101,8 @@ python -m playwright install chromium
 python tests/check_viewer.py
 ```
 
-Pass `--rebuilt` to either test script to check `build/` instead of `model/`. The geometry test checks the embedded GLB, packed texture contents, panel motion, mirror clearance, sightlines through the grille and cockpit parts. The browser test covers a desktop window and an emulated touch viewport. Pass `--url http://127.0.0.1:8000/` to `tests/check_viewer.py` to test the hosted build instead. Set `CHROMIUM_PATH` to select an existing Chromium executable.
+Pass `--rebuilt` to either test script to check `build/` instead of `model/`. The geometry test checks the embedded GLB, packed texture contents, panel motion, mirror clearance, sightlines through the grille and bumper screens, rear panel profiles, bumper seams and cockpit parts. The browser test covers a desktop window and an emulated touch viewport. Pass `--url http://127.0.0.1:8000/` to `tests/check_viewer.py` to test the hosted build instead. Set `CHROMIUM_PATH` to select an existing Chromium executable.
 
-To render an inspection set from a rebuilt scene, run `python blender/study.py rebuilt full hero mounted mirrorProfile cornerL driver panel door console`. Images are written to `build/previews/`.
+To render an inspection set from a rebuilt scene, run `python blender/study.py rebuilt full hero bumper rearQuarter mounted mirrorProfile cornerL driver panel door console`. Images are written to `build/previews/`.
 
 The viewer bundles [Three.js](https://github.com/mrdoob/three.js). Its MIT license is embedded in the HTML. External reference photographs are linked to their original publishers.

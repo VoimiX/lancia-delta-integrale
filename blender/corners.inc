@@ -138,7 +138,7 @@ block('HF • mounting plate',(-2.055,-.285,.59),(.009,.079,.043),blk,.002)
 panel('HF emblem',(-2.061,-.285,.59),(0,-.08,0),(0,0,.044),tex['badge'])
 
 # The lower intakes share the same construction. Cut recesses in the bumper
-# and wrap the cut surfaces with dark ducts, leaving the screens free-standing.
+# and wrap the cut surfaces with dark ducts behind the painted returns.
 def intake(y,z,width,height,depth,core):
     def contour(w,h):
         p=[]
@@ -146,7 +146,7 @@ def intake(y,z,width,height,depth,core):
             for angle in seq(start,start+90,5):
                 p.append((y+a*(w*.5-.008)+.008*cos(math.radians(angle)),z+b*(h*.5-.008)+.008*sin(math.radians(angle))))
         return p
-    mouth=-2.049 if core and z>.35 else -2.055
+    mouth=(-2.049 if z>.35 else -2.055) if core else -2.041
     end=mouth+depth
     edge=contour(width,height)
     n=len(edge)
@@ -168,13 +168,76 @@ def intake(y,z,width,height,depth,core):
         for a,b in [(0,1),(1,3),(3,2),(2,0)]:
             faces.append((a*n+i,a*n+j,b*n+j,b*n+i))
     mesh('Bumper • inlet surround',vs,faces,duct,closed=True)
+    if not core:
+        # Return the paint around the cut. The upper mouth is flush with
+        # the bumper, the lower one has a small proud white surround.
+        sections=([
+            (-2.0470,.0020),(-2.0492,.0004),(-2.0490,-.0020),
+            (-2.0482,-.0048),(-2.0469,-.0067),(-2.0450,-.0079),
+            (mouth+.002,-.0085)] if z>.35 else [
+            (-2.042,.024),(-2.052,.024),(-2.056,.0234),(-2.058,.021),
+            (-2.059,.017),(-2.059,.000),(-2.058,-.004),(-2.056,-.007),
+            (-2.054,-.008),(mouth+.002,-.0085)])
+        rings=[[(x,b,h) for b,h in contour(width+d,height+d)] for x,d in sections]
+        grid('Intake • painted return',range(n),range(len(rings)),
+             lambda i,j:rings[j][i],white,-ex,cycle=True)
     block('Intake shadow', (end+.018,y,z),(.009,width,height),deep,.002)
     if core:cooling_pack(end-.005,y,z-height*.5,width,height,8,round(width/.008))
     else:
         for i in (-1,0,1):
             block('Intake • diverter',(end-.009,y,z+i*height*.25),(.039,width,.004),strut,.001,(0,.24,0))
+
+# The two upper corners on the Monte Carlo car each have a dark inboard
+# duct and a lighter screen with a circular recess beside the indicator.
+def wire_screen(s,x,y0,y1,z0,z1,pitch,r,mat,opening=None):
+    # Sink the cut ends in the surround and, where fitted, in the round seat.
+    # Warp and weft touch instead of occupying the same plane.
+    def spans(lo,hi,along,across):
+        if opening is None or abs(across)>=opening[2]:
+            return [(lo,hi)]
+        d=sqrt(opening[2]**2-across**2)
+        return [(lo,along-d),(along+d,hi)]
+    cy,cz,_=opening or (0,0,0)
+    for y in seq(y0,y1,round((y1-y0)/pitch))[1:-1]:
+        for a,b in spans(z0,z1,cz,y-cy):
+            rod('Screen • warp',(x-r,s*y,a),(x-r,s*y,b),r,mat,6)
+    for z in seq(z0,z1,round((z1-z0)/pitch))[1:-1]:
+        for a,b in spans(y0,y1,cy,z-cz):
+            rod('Screen • weft',(x+r,s*a,z),(x+r,s*b,z),r,mat,6)
+
+def rally_inserts(s):
+    # The photographs show the face of the fitting, not its internal mechanism.
+    y,z=.568,.423
+    block('Corner • partition',(-2.012,s*.520,z),(.054,.005,.092),duct,.001)
+    block('Corner • back plate',(-2.009,s*.591,z),(.002,.141,.092),matte,.0007)
+    wire_screen(s,-2.015,.420,.520,.377,.469,.0048,.00044,strut)
+    wire_screen(s,-2.032,.520,.662,.377,.469,.0038,.00047,steel,(y,z,.036))
+    # A rolled edge, shallow spun metal dish and captive fastener. The bezel
+    # captures the wire ends and its barrel stands on the backing plate.
+    c=(0,s*y,z)
+    spin('Corner • bezel',c,ex,[
+        (.032,-2.011),(.032,-2.038),(.0325,-2.040),(.034,-2.0412),(.037,-2.0412),
+        (.0385,-2.0405),(.0394,-2.039),(.0395,-2.037),(.0395,-2.0095),
+        (.032,-2.0095),(.032,-2.011)],blk,64)
+    spin('Corner • metal dish',c,ex,[
+        (.009,-2.012),(.014,-2.013),(.018,-2.0146),(.022,-2.017),
+        (.025,-2.020),(.028,-2.024),(.030,-2.028),(.031,-2.033),
+        (.031,-2.038),(.0315,-2.0395),(.0328,-2.0396)],al,64)
+    ring('Corner • swaged lip',(-2.0393,s*y,z),ex,.032,.00078,chrome,64)
+    cyl('Corner • boss',(-2.018,s*y,z),ex,.011,.016,steel,36,.0011)
+    cyl('Corner • hex',(-2.027,s*y,z),ex,.008,.005,al,6,.00055)
+    cyl('Corner • cap',(-2.030,s*y,z),ex,.0041,.0024,chrome,28,.0006)
+    for dz in (-.039,.039):
+        block('Corner • retaining tab',(-2.0195,s*y,z+dz),(.020,.063,.012),blk,.002)
+    for dz in (-.023,.023):
+        block('Screen • clip',(-2.025,s*.655,z+dz),(.029,.020,.013),blk,.0016)
+        cyl('Clip • head',(-2.040,s*.651,z+dz),ex,.0037,.0025,al,20,.0006)
+        block('Clip • drive',(-2.0413,s*.651,z+dz),(.00022,.0046,.00083),deep,0,(.43,0,0))
+    wire_screen(s,-2.035,.574,.696,.225,.3255,.0037,.00053,al)
+
 intake(0,.42,.761,.118,.089,True)
 intake(0,.277,1.05,.121,.092,True)
 for s in sides:
     intake(s*.541,.423,.247,.097,.076,False)
     intake(s*.635,.276,.127,.106,.066,False)
+    rally_inserts(s)

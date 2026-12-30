@@ -49,7 +49,8 @@ def check(browser, phone):
     assert page.locator('header').is_hidden()
     assert page.locator('#detail option').all_inner_texts() == [
         'Details', 'Dashboard', 'Center console', 'Left mirror', 'Right mirror', 'Mirror housing',
-        'Rearview mirror', 'Mirror bracket', 'Windshield', 'A-pillar', 'Front fender', 'Paint and side sill']
+        'Rearview mirror', 'Mirror bracket', 'Windshield', 'A-pillar', 'Front fender',
+        'Bumper inlets', 'Rear quarter', 'Paint and side sill']
     assert page.locator('nav #Spin').count() == 0
     spin = page.locator('#Spin')
     hazards = page.locator('#Hazards')
@@ -111,6 +112,20 @@ def check(browser, phone):
     snapshot('fender-open')
     control('Hood')
     settled()
+    state()
+    pose('Bumper inlets')
+    snapshot('bumper')
+    # The round metal fitting must not toggle the lights.
+    hit(*((193, 369) if phone else (535, 301)))
+    state()
+    hit(*((313, 372) if phone else (791, 315)))
+    state('Hazards')
+    page.locator('#Hazards.lit').wait_for()
+    pose('Rear quarter')
+    state('Hazards')
+    hit(*((56, 433) if phone else (244, 434)))
+    state()
+    snapshot('quarter')
     state()
     for side, door in [('Left', 'Door_L'), ('Right', 'Door_R')]:
         pose(side + ' mirror')
@@ -187,7 +202,8 @@ def check(browser, phone):
     assert page.locator('header').is_visible()
     # Direct inspection links must also work in an already open tab.
     for fragment, interior in [('bracket', True), ('housing', False), ('left-mirror', False),
-                               ('right-mirror', False), ('windshield', False), ('mirror', True)]:
+                               ('right-mirror', False), ('windshield', False), ('bumper', False),
+                               ('quarter', False), ('mirror', True)]:
         page.goto(viewer + '#' + fragment)
         page.locator('#detail.selected').wait_for()
         spin.wait_for(state='hidden' if interior else 'visible')

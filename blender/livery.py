@@ -95,8 +95,23 @@ def side(s):
     p=[(x,interp(x,a),interp(x,b)) for x in sorted(set(k for k,v in a+b))]
     poly([(x,y) for x,y,h in p]+[(1.9,1.39),(1,1.39),(.71,.875),(-.815,.887),(-.85,.88),(-1.9,.815),(-2.1,.789)],red)
     ribbon(p,bands)
-    poly([(1.012,1.38),(1.88,1.38),(1.88,.18),(1.552,.18),(1.524,.525),(1.406,.825)],paper)
-    ribbon([(z1,h1,h2) for z1,h1,h2 in [(.978,1.38,1.38),(1.106,1.38,1.169),(1.324,1.189,.829),(1.519,1.026,.523),(1.598,.964,.21),(1.83,.765,.17),(1.92,.645,.1)]],bands)
+    # Drop the door ribbon behind the wheel. The stripes from the C-pillar
+    # continue over the pressed wing to the bumper without crossing it.
+    poly([(1.26,.15),(1.26,.852),(1.9,.852),(1.9,.15)],red)
+    poly([(1.012,1.38),(1.88,1.38),(1.88,.18),(1.788,.18),(1.706,.87),(1.406,.88)],paper)
+    # Each row follows the five bands from the front of the pillar rearward.
+    quarter=[
+        (1.38, .978, .978, .978, .978, .978,1.106),
+        (1.32,1.014,1.023,1.039,1.069,1.124,1.174),
+        (1.20,1.087,1.114,1.148,1.189,1.242,1.311),
+        (1.05,1.182,1.219,1.264,1.320,1.392,1.490),
+        ( .95,1.246,1.290,1.342,1.408,1.494,1.614),
+        ( .87,1.298,1.346,1.405,1.479,1.558,1.708),
+        ( .69,1.411,1.467,1.534,1.613,1.711,1.896),
+        ( .52,1.484,1.553,1.635,1.733,1.852,2.014),
+        ( .15,1.540,1.638,1.766,1.914,2.082,2.290)]
+    for i,c in enumerate(bands):
+        poly([(row[i+1],row[0]) for row in quarter]+[(row[i+2],row[0]) for row in reversed(quarter)],c)
     if s==1:
         im2=im.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
         im.paste(im2)

@@ -314,7 +314,7 @@ async function start(){
  detail.onchange=()=>{if(detail.value)set(Number(detail.value));detail.selectedIndex=0}
  const nav=document.querySelector('nav')
  const closeUps=new Map([['#panel',15],['#console',16],['#mirror',12],['#left-mirror',10],['#right-mirror',11],
-   ['#housing',19],['#bracket',20],['#fender',17],['#windshield',18]])
+   ['#housing',19],['#bracket',20],['#fender',17],['#windshield',18],['#bumper',21],['#quarter',22]])
  let preset=closeUps.get(location.hash)??0,placing=false,exterior=true
  window.addEventListener('hashchange',()=>set(closeUps.get(location.hash)??0))
  function paint(){
@@ -484,6 +484,16 @@ async function start(){
           delta=new T.Vector3(-.485,.321,.601)
           span=.47
           dist=.833
+       }else if(i===21){
+          ctl.target.set(-2.038,.407,.575)
+          delta=new T.Vector3(-.905,.132,.359)
+          span=.56
+          dist=.968
+       }else if(i===22){
+          ctl.target.set(1.335,.713,-.695)
+          delta=new T.Vector3(1.46,.427,-1.89)
+          span=aspect<.7 ? 1.15:1.425
+          dist=2.16
        }else if(i===18){
           ctl.target.set(-.239,1.215,0)
           delta=new T.Vector3(-.455,.124,.345)

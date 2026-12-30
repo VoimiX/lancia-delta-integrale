@@ -33,6 +33,8 @@ views={
   'mirrorProfile':((-.315,-.43,1.185),(-.207,0,1.219),39,1),
   'mirrorFace':((.088,-.335,1.107),(-.189,0,1.176),46,1),
   'mirrorRoof':((-.606,-.236,1.48),(-.292,.002,1.255),46,1),
+  'bumper':((-2.968,-.973,.561),(-2.036,-.562,.403),60,1),
+  'rearQuarter':((3.161,3.151,1.289),(1.359,.666,.682),71,1),
   'lower':((-2.407,-1.420,.744),(-2.01,-.73,.516),60,1),
   'lowerSide':((-1.914,-1.47,.592),(-1.926,-.80,.535),52,1),
   'cornerTop':((-2.182,-.573,1.119),(-1.945,-.674,.726),40,1),
@@ -53,7 +55,7 @@ views={
 base_exposure=scene.view_settings.exposure
 for k in sys.argv[1:]:
     if k not in views:continue
-    scene.cycles.samples=20 if large and k=='hero' else (10 if large else 4)
+    scene.cycles.samples=20 if large and k in ('hero','bumper','rearQuarter') else (10 if large else 4)
     if large:
         scene.render.resolution_x=1920 if k=='hero' else 1440
         scene.render.resolution_y=1200 if k=='hero' else 900
