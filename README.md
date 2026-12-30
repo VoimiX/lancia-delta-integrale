@@ -1,6 +1,10 @@
 # Lancia Delta HF Integrale Evoluzione
 
-**Rallye Monte-Carlo 1992 · No. 4 · Didier Auriol and Bernard Occelli**
+## The car behind the model
+
+This model recreates the **[Lancia Delta HF Integrale 16V Evoluzione](https://www.media.stellantis.com/em-en/lancia/press/lancia-synonymous-with-rally-in-the-world)** in Group A rally trim. Didier Auriol and co-driver Bernard Occelli drove [Martini Racing’s No. 4](https://www.juwra.com/monte_carlo_1992_entries.html) to [victory in the 60th Rallye Automobile de Monte-Carlo](https://acm.mc/en/edition/93rd-rallye-automobile-monte%E2%80%91carlo/fan-experience/honours/) in January 1992. [A period photograph on the Col de Turini](https://www.gettyimages.ie/detail/news-photo/didier-auriol-and-co-driver-navigator-bernard-occelli-from-news-photo/2174174031) shows the car in its white, red and blue livery.
+
+The 3D geometry was built from scratch in Blender. The [first Python script](blender/delta_motion.py) starts with an empty scene and builds the base car. The [second script](blender/corners.py) refines the body panels, lights, mirrors and cockpit. [Four-view drawings of the Evoluzione](https://getoutlines.com/blueprints/car/lancia/lancia-delta-hf-integrale-evoluzione.gif) provided a guide to the body proportions. Where photographs of No. 4 leave details hidden, the model draws on other Group A cars and production Delta parts.
 
 ![White Martini Racing Lancia Delta from the front left in a studio](previews/hero.png)
 
@@ -38,7 +42,7 @@ The car has **625,872 Blender faces** and **1,233,574 exported triangles**, excl
 
 ## Reference notes
 
-This is an artistic reconstruction of the Group A Delta. The car's identity and stance follow [period photographs of crew No. 4](https://www.gettyimages.ie/detail/news-photo/didier-auriol-and-co-driver-navigator-bernard-occelli-from-news-photo/2174174031). The cockpit layout draws on [Monte-Carlo on-board footage](https://www.dailymotion.com/video/xbjbdg) at 00:32–00:44 and a [second Group A car](https://www.lmpcars.com/2010/04/24/lancia-delta-integrale-gra/). The engine bay, instrument readings and sponsor placements include approximations. The chips, scuffs and small dents are artistic details.
+The cockpit layout draws on [Monte-Carlo on-board footage](https://www.dailymotion.com/video/xbjbdg) at 00:32–00:44 and a [second Group A car](https://www.lmpcars.com/2010/04/24/lancia-delta-integrale-gra/). The engine bay, instrument readings and sponsor placements include approximations. The chips, scuffs and small dents are artistic details.
 
 | Exterior mirror | Rearview mirror |
 | --- | --- |

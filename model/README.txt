@@ -1,6 +1,16 @@
 Lancia Delta HF Integrale Evoluzione • Martini Racing • № 4
 Monte-Carlo 1992 • D. Auriol / B. Occelli
 
+Прототип модели
+
+За основу взята раллийная Lancia Delta HF Integrale 16V Evoluzione группы A в цветах Martini Racing. На этой машине под номером 4 Дидье Ориоль и штурман Бернар Оккелли выиграли 60-е ралли Монте-Карло в январе 1992 года.
+https://www.media.stellantis.com/em-en/lancia/press/lancia-synonymous-with-rally-in-the-world
+https://www.juwra.com/monte_carlo_1992_entries.html
+https://acm.mc/en/edition/93rd-rallye-automobile-monte%E2%80%91carlo/fan-experience/honours/
+https://www.gettyimages.ie/detail/news-photo/didier-auriol-and-co-driver-navigator-bernard-occelli-from-news-photo/2174174031
+
+Геометрия создана с нуля в Blender с помощью скриптов на Python. Пропорции кузова сверяли с чертежами Evoluzione в четырёх проекциях. Для деталей, которых не видно на архивных фотографиях машины № 4, использовали снимки других раллийных Delta группы A и схемы серийных деталей.
+
 Управление
 
 Откройте Delta-Integrale-Martini.html в браузере с WebGL 2. Интернет для просмотра не требуется.
@@ -25,10 +35,7 @@ Monte-Carlo 1992 • D. Auriol / B. Occelli
 В кадре 1 всё закрыто, с 19-го по 60-й кадр обе двери и капот открыты, в кадре 78 снова закрыты.
 Управление щелчками реализовано в HTML.
 
-Раллийная версия
-
-За основу взята Lancia Delta HF Integrale экипажа Дидье Ориоля и Бернара Оккелли, № 4 на ралли Монте-Карло 1992 года.
-https://www.gettyimages.ie/detail/news-photo/didier-auriol-and-co-driver-navigator-bernard-occelli-from-news-photo/2174174031
+Приборная панель
 
 В новой версии верх торпедо и окантовка щитка выполнены с плавным переходом. Приборы углублены в общую рамку. Расположение дополнительного прибора, переключателей и надпись LANCIA сверены с записью из машины Ориоля и Оккелли на Монте-Карло 1992 года (00:32–00:44). Точный профиль и размеры по видео определить нельзя.
 https://www.dailymotion.com/video/xbjbdg
