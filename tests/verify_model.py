@@ -139,6 +139,38 @@ def validate_cage():
     print('Both doors clear the cage including the handles and the A-pillar sleeves')
 validate_cage()
 
+def validate_spare_straps():
+    hub=Vector((1.008,0,0))
+    down=Vector((0,0,-1))
+
+    def webbing(origin,ray):
+        hit,pos,_,idx,obj,_=scene.ray_cast(dg,origin,ray,distance=.08)
+        assert hit and obj.data.materials[obj.data.polygons[idx].material_index].name=='Sabelt • webbing',(origin,obj)
+        return pos
+
+    # Both edges of each band must rest close to the rim and turn down the tyre.
+    for side in (-1,1):
+        axis=Vector((.3035,side*.274,0)).normalized()
+        across=axis.cross(down)
+        for end in (-1,1):
+            radial=end*axis
+            for offset in (-.019,0,.019):
+                p=hub+offset*across
+                top=webbing(p+.155*radial-.86*down,down)
+                flank=webbing(p+.335*radial-.72*down,-radial)
+                assert .825<top.z<.826 and .297<(flank-hub).dot(radial)<.298,(top,flank)
+
+    # Follow the same ray through both layers. Leave a small gap at the overlap.
+    origin=hub-.86*down
+    heights=[]
+    for _ in range(4):
+        pos=webbing(origin,down)
+        heights.append(pos.z)
+        origin=pos+.00001*down
+    assert 0<heights[1]-heights[2]<.0005 and .004<heights[0]-heights[3]<.005,heights
+    print('Two flat spare wheel straps verified at the rim, shoulders and crossing')
+validate_spare_straps()
+
 def trace(y,z,slope=0):
     direction=Vector((1,slope,0)).normalized()
     hit,pos,n,idx,obj,mat=scene.ray_cast(dg,Vector((-2.051,y,z))-direction*.19,direction,distance=.65)

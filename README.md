@@ -4,7 +4,7 @@
 
 [![Open the interactive 3D viewer showing Martini Racing’s Lancia Delta No. 4 and its controls](previews/hero_2.png)](https://voimix.github.io/lancia-delta-integrale/)
 
-**Polygon count** · **682,689 faces** in Blender and **1,336,692 triangles** in the GLB and browser viewer, excluding the studio.
+**Polygon count** · **684,345 faces** in Blender and **1,340,036 triangles** in the GLB and browser viewer, excluding the studio.
 
 **All improvements are welcome!** Feel free to suggest changes or submit a pull request.
 
@@ -50,7 +50,7 @@ In Blender the panels are closed at frame 1, open from frames 19 through 60 and 
 
 ## Reference notes
 
-The cockpit layout draws on [Monte-Carlo on-board footage](https://www.dailymotion.com/video/xbjbdg) at 00:32–00:44 and a [second Group A car](https://www.lmpcars.com/2010/04/24/lancia-delta-integrale-gra/). The engine bay, instrument readings and sponsor placements include approximations. The chips, scuffs and small dents are artistic details.
+The cockpit layout draws on [Monte-Carlo on-board footage](https://www.dailymotion.com/video/xbjbdg) at 00:32–00:44 and a [second Group A car](https://www.lmpcars.com/2010/04/24/lancia-delta-integrale-gra/). The engine bay, instrument readings and sponsor placements include approximations. The [crossed red straps over the spare wheel](previews/spareStraps.png), paint chips, scuffs and small dents are artistic details.
 
 | [Front bumper inlets](https://voimix.github.io/lancia-delta-integrale/#bumper) | [Rear quarter](https://voimix.github.io/lancia-delta-integrale/#quarter) |
 | --- | --- |

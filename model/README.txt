@@ -75,7 +75,7 @@ example, open Delta-Integrale-Martini.html#cage to see the driver's side.
 Model files
 ===========
 
-The car contains 682,689 faces in Blender and 1,336,692 triangles in
+The car contains 684,345 faces in Blender and 1,340,036 triangles in
 the GLB and browser viewer. These counts exclude the studio.
 
 The browser draws the car in real time with Three.js and WebGL 2. Vertex
@@ -273,3 +273,4 @@ https://images.collectingcars.com/077277/exterior21.jpg?auto=format%2Ccompress&c
 
 This is an artistic reconstruction based on several cars. The engine
 bay, interior panels and livery include simplifications.
+The crossed red straps over the spare wheel are an artistic choice.

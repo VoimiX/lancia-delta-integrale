@@ -653,7 +653,38 @@ rod('Mirror • stem',(-.236,0,1.183),(-.181,0,1.296),.009,blk)
 cyl('Spare • rubber',(1.008,0,.718),ez,.295,.168,rubber,56,.031)
 cyl('Spare • rim',(1.008,0,.804),ez,.211,.024,matte,56)
 for a in seq(0,2*pi,18)[:-1]:cyl('Spare • slots',(1.008+.155*cos(a),.155*sin(a),.819),ez,.021,.008,deep,14)
-for s in sides:rod('Spare • tie-down',(.71,s*.274,.841),(1.317,-s*.274,.841),.014,belt)
+def spare_strap(side):
+    # Lay the webbing over the raised rim details, down both shoulders and
+    # under the spare. The upper strap steps up by one layer at the crossing.
+    along=V((.3035,side*.274,0)).normalized()
+    across=ez.cross(along)
+    rise=.0024 if side>0 else 0
+    half=[(0,.82304+rise),(.026,.82304+rise),(.034,.82304+.97*rise),
+          (.123,.82304+.03*rise),(.132,.82304),(.175,.82304),
+          (.177,.82294),(.209,.81672),(.211,.81626),(.213,.81575),
+          (.262,.80269),(.264,.80208),(.2655,.80074),
+          (.294,.7722),(.29504,.7709),(.29508,.769),
+          (.29508,.667),(.29504,.665),(.294,.66383),
+          (.2655,.63527),(.2638,.6339),(.215,.6339)]
+    path=[V((1.008,0,z))+along*r for r,z in [(-r,z) for r,z in half[:0:-1]]+half]
+    # A thin rectangular section with soft edges and a narrow woven selvage.
+    edge=[(.0204,0),(.02082,.00018),(.021,.0006),(.021,.0016),
+          (.02082,.00202),(.0204,.0022),(.0191,.0022),(.0185,.00235),
+          (.0178,.00235),(.0172,.0022)]
+    section=edge+[(-w,h) for w,h in reversed(edge)]
+    n=len(section)
+    verts=[]
+    for i,p in enumerate(path):
+        before=(p-path[max(0,i-1)]).normalized()
+        after=(path[min(i+1,len(path)-1)]-p).normalized()
+        normal=(before+after).cross(across).normalized()
+        verts.extend(p+w*across+h*normal for w,h in section)
+    faces=[(i*n+j,i*n+(j+1)%n,(i+1)*n+(j+1)%n,(i+1)*n+j)
+           for i in range(len(path)-1) for j in range(n)]
+    faces.extend([tuple(reversed(range(n))),tuple(range(len(verts)-n,len(verts)))])
+    ob=mesh('Spare • webbing',verts,faces,belt,smooth=True)
+    for i in (-2,-1):ob.data.polygons[i].use_smooth=False
+for s in sides:spare_strap(s)
 group('04   /   Nose and grille')
 block('Front • bumper',(-1.884,0,.353),(.32,1.663,.318),white,.075)
 block('Front • valance',(-1.908,0,.248),(.227,1.615,.152),white,.032)
