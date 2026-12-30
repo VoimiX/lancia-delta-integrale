@@ -1,0 +1,5 @@
+# Scene generation and model verification use CPython 3.11.
+bpy==4.5.10
+numpy==1.26.4
+Pillow==13.0.0
+playwright==1.64.0

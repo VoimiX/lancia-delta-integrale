@@ -1,0 +1,5 @@
+* text=auto eol=crlf
+*.glb binary
+*.blend binary
+*.png binary
+model/*.html binary

@@ -1,0 +1,15 @@
+import sys
+sys.stdout.reconfigure(encoding='utf-8')
+sys.stderr.reconfigure(encoding='utf-8')
+from pathlib import Path
+src=(Path(__file__).parent/'livery.py').read_text(encoding="utf-8-sig")
+exec(src[:src.index('def badge(')])
+start(480,480,(-.5,.5,-.5,.5))
+sport(0,0,.98)
+save('hatchDisc')
+start(800,160,(-.5,.5,-.5,.5),nav)
+label(0,0,.88,.65,'integrale',paper,2)
+save('rearScript')
+start(920,185,(-.5,.5,-.5,.5),paper)
+label(0,0,.965,.79,'TO  45703 S',black,3)
+save('italianPlate')

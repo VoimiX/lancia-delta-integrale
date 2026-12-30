@@ -1,0 +1,82 @@
+# Lancia Delta HF Integrale Evoluzione
+
+**Rallye Monte-Carlo 1992 · No. 4 · Didier Auriol and Bernard Occelli**
+
+![White Martini Racing Lancia Delta from the front left in a studio](previews/hero.png)
+
+[Download the complete project](https://github.com/VoimiX/lancia-delta-integrale/archive/refs/heads/main.zip) or [download the standalone viewer](https://raw.githubusercontent.com/VoimiX/lancia-delta-integrale/main/model/Delta-Integrale-Martini.html). If your browser shows the HTML source, save the file with the `.html` extension.
+
+## Explore the car
+
+Open `model/Delta-Integrale-Martini.html` in a WebGL 2 browser. The English viewer includes the car, textures and rendering code in one file. It works offline. Drag to rotate and use the scroll wheel or pinch to zoom.
+
+| Control | What to try |
+| --- | --- |
+| **Start** and **Stop** | Turn the car slowly through a full revolution in 36 seconds. Drag to stop. |
+| **Left door**, **Hood**, **Right door** | Click a panel on the car or use its button. Each hinge moves independently. |
+| **Headlights** and **Lights** | Select the close-up, then click any of the four lenses to toggle the headlights. |
+| **Hazards** | Click an amber indicator or the hazard switch in **Details → Center console**. Look for the double triangle on the fourth key from the left in the upper row. |
+| **Grille** | Move sideways to see the radiator behind the individual blades. |
+| **Details → Left mirror** or **Right mirror** | Open the door while watching the reflection. Close views use live reflections. Distant views use the studio environment. |
+| **Details → Mirror housing**, **Mirror bracket** and **Windshield** | Inspect the exterior fairing and both sides of the rearview mirror mounting. |
+| **Details → Front fender** | Follow the seam from the hood around the headlight surround, then raise the hood. |
+
+The file also accepts view shortcuts. Append `#housing`, `#left-mirror`, `#right-mirror`, `#mirror`, `#bracket`, `#windshield`, `#fender`, `#panel` or `#console` to the local viewer URL.
+
+## Files
+
+| Path | Contents |
+| --- | --- |
+| [model/Delta-Integrale-Martini.blend](model/Delta-Integrale-Martini.blend) | Editable Blender scene with packed artwork, studio lights, 13 cameras and an animated service pose. |
+| [model/Delta-Integrale-Martini.glb](model/Delta-Integrale-Martini.glb) | glTF 2.0 car with embedded textures and separate `Door_L`, `Door_R` and `Bonnet` clips. |
+| [blender](blender) | Mesh, material and animation generators, editable livery scripts, base textures and finished paint maps. |
+| [viewer](viewer) | Three.js viewer, controls, live mirror reflections, lighting and offline bundler. |
+| [previews](previews) | Cycles renders of the exterior and cabin. |
+| [model/README.txt](model/README.txt) | Русская инструкция, источники и оговорки о точности реконструкции. |
+
+The car has **625,872 Blender faces** and **1,233,574 exported triangles**, excluding the studio. In Blender the panels are closed at frame 1, open from frames 19 through 60 and closed again at frame 78. The HTML viewer adds mouse and touch controls, lights, flashing indicators and real-time reflections. The gearbox and pedals are static.
+
+## Reference notes
+
+This is an artistic reconstruction of the Group A Delta. The car's identity and stance follow [period photographs of crew No. 4](https://www.gettyimages.ie/detail/news-photo/didier-auriol-and-co-driver-navigator-bernard-occelli-from-news-photo/2174174031). The cockpit layout draws on [Monte-Carlo on-board footage](https://www.dailymotion.com/video/xbjbdg) at 00:32–00:44 and a [second Group A car](https://www.lmpcars.com/2010/04/24/lancia-delta-integrale-gra/). The engine bay, instrument readings and sponsor placements include approximations. The chips, scuffs and small dents are artistic details.
+
+| Exterior mirror | Rearview mirror |
+| --- | --- |
+| ![Left mirror fairing at the front of the side window](previews/mounted.png) | ![Cabin mirror in profile, including the roof bracket and screen support](previews/mirrorProfile.png) |
+| The [side view](https://www.girardoarchive.com/item/en/1/767994/Rally%20Montecarlo%20Monte%20Carlo%20%28MC%29%2023-28%2001%201992) and [front view](https://www.girardoarchive.com/item/en/1/767993/Rally%20Montecarlo%20Monte%20Carlo%20%28MC%29%2023-28%2001%201992) of No. 4 establish a close fit to the window corner. The [folds in the housing](https://www.lmpcars.com/image/img_0506.jpg) and [glass outline](https://www.lmpcars.com/image/img_0537.jpg) follow a different Group A Delta. The two fasteners follow a [reproduction part](https://www.scara73.com/shop/lancia/delta/exterior-styling/delta-specchietti-gr-a/). | The pressed bracket, spring stay and rubber pad are based on the [parts illustration](https://www.agearicambi.it/agea_foto/foto/176299180.jpg) and [Delta 831 mirror 176299180](https://www.agearicambi.it/dettart.jsp?idart=1045). The housing also draws on a [Group A cockpit photograph](https://www.lmpcars.com/image/img_0515.jpg). |
+
+The mirror dimensions, angles, finish and fastening details are estimates. No dimensioned drawing of the mirrors on No. 4 was available. The hazard switch combines a period road-car key with a rally switch panel. Its exact position on No. 4 is unconfirmed.
+
+## Rebuild
+
+The supplied files in `model/` are ready to use. To change only the viewer, install Node.js and run the following from the repository root.
+
+```sh
+npm ci --prefix viewer
+npm run build --prefix viewer
+```
+
+This writes `build/Delta-Integrale-Martini.html` from the supplied GLB. To regenerate the Blender scene, GLB and viewer together, use a Python 3.11 virtual environment and the same npm dependencies.
+
+```sh
+python -m pip install -r requirements.txt
+python blender/delta_motion.py release
+python blender/corners.py patina release
+npm run build --prefix viewer -- --rebuilt
+```
+
+The first Python pass builds the base car in `build/base/`. The second fits the final body panels, optics, mirrors and cockpit and writes the packed scene and exported car to `build/`. The checked-in textures are sufficient for both passes. Optional artwork authoring uses Windows fonts. Use `python blender/paintMaps.py --preview` to regenerate the paint maps separately in `build/maps/`.
+
+## Verify
+
+```sh
+python tests/verify_model.py
+python -m playwright install chromium
+python tests/check_viewer.py
+```
+
+Pass `--rebuilt` to either test script to check `build/` instead of `model/`. The geometry test checks the embedded GLB, packed texture contents, panel motion, mirror clearance, sightlines through the grille and cockpit parts. The offline browser test covers a desktop window and an emulated touch viewport. Set `CHROMIUM_PATH` to select an existing Chromium executable.
+
+To render an inspection set from a rebuilt scene, run `python blender/study.py rebuilt full hero mounted mirrorProfile cornerL driver panel door console`. Images are written to `build/previews/`.
+
+The viewer bundles [Three.js](https://github.com/mrdoob/three.js). Its MIT license is embedded in the HTML. External reference photographs are linked to their original publishers.
