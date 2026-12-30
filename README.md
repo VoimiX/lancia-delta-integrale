@@ -1,14 +1,14 @@
 # Lancia Delta HF Integrale Evoluzione
 
+![Martini Racing Lancia Delta No. 4 in the offline 3D viewer with controls for rotation, doors, hood, lights and hazards](previews/hero_2.png)
+
+[Download the complete project](https://github.com/VoimiX/lancia-delta-integrale/archive/refs/heads/main.zip) or [download the standalone viewer](https://raw.githubusercontent.com/VoimiX/lancia-delta-integrale/main/model/Delta-Integrale-Martini.html). If your browser shows the HTML source, save the file with the `.html` extension.
+
 ## The car behind the model
 
 This model recreates the **[Lancia Delta HF Integrale 16V Evoluzione](https://www.media.stellantis.com/em-en/lancia/press/lancia-synonymous-with-rally-in-the-world)** in Group A rally trim. Didier Auriol and co-driver Bernard Occelli drove [Martini Racing’s No. 4](https://www.juwra.com/monte_carlo_1992_entries.html) to [victory in the 60th Rallye Automobile de Monte-Carlo](https://acm.mc/en/edition/93rd-rallye-automobile-monte%E2%80%91carlo/fan-experience/honours/) in January 1992. [A period photograph on the Col de Turini](https://www.gettyimages.ie/detail/news-photo/didier-auriol-and-co-driver-navigator-bernard-occelli-from-news-photo/2174174031) shows the car in its white, red and blue livery.
 
 The 3D geometry was built from scratch in Blender. The [first Python script](blender/delta_motion.py) starts with an empty scene and builds the base car. The [second script](blender/corners.py) refines the body panels, lights, mirrors and cockpit. [Four-view drawings of the Evoluzione](https://getoutlines.com/blueprints/car/lancia/lancia-delta-hf-integrale-evoluzione.gif) provided a guide to the body proportions. Where photographs of No. 4 leave details hidden, the model draws on other Group A cars and production Delta parts.
-
-![White Martini Racing Lancia Delta from the front left in a studio](previews/hero.png)
-
-[Download the complete project](https://github.com/VoimiX/lancia-delta-integrale/archive/refs/heads/main.zip) or [download the standalone viewer](https://raw.githubusercontent.com/VoimiX/lancia-delta-integrale/main/model/Delta-Integrale-Martini.html). If your browser shows the HTML source, save the file with the `.html` extension.
 
 ## Explore the car
 
@@ -35,7 +35,7 @@ The file also accepts view shortcuts. Append `#housing`, `#left-mirror`, `#right
 | [model/Delta-Integrale-Martini.glb](model/Delta-Integrale-Martini.glb) | glTF 2.0 car with embedded textures and separate `Door_L`, `Door_R` and `Bonnet` clips. |
 | [blender](blender) | Mesh, material and animation generators, editable livery scripts, base textures and finished paint maps. |
 | [viewer](viewer) | Three.js viewer, controls, live mirror reflections, lighting and offline bundler. |
-| [previews](previews) | Cycles renders of the exterior and cabin. |
+| [previews](previews) | [Viewer screenshot](previews/hero_2.png) and Blender Cycles renders of the [exterior](previews/hero.png) and [cockpit](previews/driver.png). |
 | [model/README.txt](model/README.txt) | Русская инструкция, источники и оговорки о точности реконструкции. |
 
 The car has **625,872 Blender faces** and **1,233,574 exported triangles**, excluding the studio. In Blender the panels are closed at frame 1, open from frames 19 through 60 and closed again at frame 78. The HTML viewer adds mouse and touch controls, lights, flashing indicators and real-time reflections. The gearbox and pedals are static.
