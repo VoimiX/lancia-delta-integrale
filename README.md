@@ -1,8 +1,10 @@
 # Lancia Delta HF Integrale Evoluzione
 
-![Martini Racing Lancia Delta No. 4 in the offline 3D viewer with controls for rotation, doors, hood, lights and hazards](previews/hero_2.png)
+**[Open the 3D model in your browser](https://voimix.github.io/lancia-delta-integrale/)** · [Download the offline viewer](https://raw.githubusercontent.com/VoimiX/lancia-delta-integrale/main/model/Delta-Integrale-Martini.html) · [Download the project ZIP](https://github.com/VoimiX/lancia-delta-integrale/archive/refs/heads/main.zip)
 
-[Download the complete project](https://github.com/VoimiX/lancia-delta-integrale/archive/refs/heads/main.zip) or [download the standalone viewer](https://raw.githubusercontent.com/VoimiX/lancia-delta-integrale/main/model/Delta-Integrale-Martini.html). If your browser shows the HTML source, save the file with the `.html` extension.
+[![Open the interactive 3D viewer showing Martini Racing’s Lancia Delta No. 4 and its controls](previews/hero_2.png)](https://voimix.github.io/lancia-delta-integrale/)
+
+**Polygon count** · **625,872 faces** in Blender and **1,233,574 triangles** in the GLB and browser viewer, excluding the studio.
 
 **All improvements are welcome!** Feel free to suggest changes or submit a pull request.
 
@@ -14,7 +16,9 @@ The 3D geometry was built from scratch in Blender. The [first Python script](ble
 
 ## Explore the car
 
-Open `model/Delta-Integrale-Martini.html` in a WebGL 2 browser. The English viewer includes the car, textures and rendering code in one file. It works offline. Drag to rotate and use the scroll wheel or pinch to zoom.
+Click the preview above to open the car in a WebGL 2 browser. Drag to rotate and use the scroll wheel or pinch to zoom. Try the [cockpit mirror](https://voimix.github.io/lancia-delta-integrale/#mirror) or [front fender](https://voimix.github.io/lancia-delta-integrale/#fender) for a closer look.
+
+For offline use, save `model/Delta-Integrale-Martini.html` and open it locally. This single file includes the car, textures and viewer. If your browser displays the HTML source, save it with the `.html` extension.
 
 | Control | What to try |
 | --- | --- |
@@ -27,7 +31,7 @@ Open `model/Delta-Integrale-Martini.html` in a WebGL 2 browser. The English view
 | **Details → Mirror housing**, **Mirror bracket** and **Windshield** | Inspect the exterior fairing and both sides of the rearview mirror mounting. |
 | **Details → Front fender** | Follow the seam from the hood around the headlight surround, then raise the hood. |
 
-The file also accepts view shortcuts. Append `#housing`, `#left-mirror`, `#right-mirror`, `#mirror`, `#bracket`, `#windshield`, `#fender`, `#panel` or `#console` to the local viewer URL.
+The file also accepts view shortcuts. Append `#housing`, `#left-mirror`, `#right-mirror`, `#mirror`, `#bracket`, `#windshield`, `#fender`, `#panel` or `#console` to the online or local viewer URL.
 
 ## Files
 
@@ -36,11 +40,11 @@ The file also accepts view shortcuts. Append `#housing`, `#left-mirror`, `#right
 | [model/Delta-Integrale-Martini.blend](model/Delta-Integrale-Martini.blend) | Editable Blender scene with packed artwork, studio lights, 13 cameras and an animated service pose. |
 | [model/Delta-Integrale-Martini.glb](model/Delta-Integrale-Martini.glb) | glTF 2.0 car with embedded textures and separate `Door_L`, `Door_R` and `Bonnet` clips. |
 | [blender](blender) | Mesh, material and animation generators, editable livery scripts, base textures and finished paint maps. |
-| [viewer](viewer) | Three.js viewer, controls, live mirror reflections, lighting and offline bundler. |
+| [viewer](viewer) | Three.js viewer, controls, live mirror reflections, lighting and build scripts for the website and offline file. |
 | [previews](previews) | [Viewer screenshot](previews/hero_2.png) and Blender Cycles renders of the [exterior](previews/hero.png) and [cockpit](previews/driver.png). |
 | [model/README.txt](model/README.txt) | Русская инструкция, источники и оговорки о точности реконструкции. |
 
-The car has **625,872 Blender faces** and **1,233,574 exported triangles**, excluding the studio. In Blender the panels are closed at frame 1, open from frames 19 through 60 and closed again at frame 78. The HTML viewer adds mouse and touch controls, lights, flashing indicators and real-time reflections. The gearbox and pedals are static.
+In Blender the panels are closed at frame 1, open from frames 19 through 60 and closed again at frame 78. The HTML viewer adds mouse and touch controls, lights, flashing indicators and real-time reflections. The gearbox and pedals are static.
 
 ## Reference notes
 
@@ -62,7 +66,16 @@ npm ci --prefix viewer
 npm run build --prefix viewer
 ```
 
-This writes `build/Delta-Integrale-Martini.html` from the supplied GLB. To regenerate the Blender scene, GLB and viewer together, use a Python 3.11 virtual environment and the same npm dependencies.
+This writes `build/Delta-Integrale-Martini.html` from the supplied GLB. To preview the hosted version locally, run the following and open `http://127.0.0.1:8000/`.
+
+```sh
+npm run build --prefix viewer -- --pages
+python -m http.server 8000 --bind 127.0.0.1 --directory build/pages
+```
+
+[GitHub Pages](.github/workflows/pages.yml) publishes the viewer on changes to `viewer/`, the model GLB or the deployment workflow on `main`. The browser loads the same GLB from a separate file, using gzip where supported.
+
+To regenerate the Blender scene, GLB and viewer together, use a Python 3.11 virtual environment and the same npm dependencies.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -81,7 +94,7 @@ python -m playwright install chromium
 python tests/check_viewer.py
 ```
 
-Pass `--rebuilt` to either test script to check `build/` instead of `model/`. The geometry test checks the embedded GLB, packed texture contents, panel motion, mirror clearance, sightlines through the grille and cockpit parts. The offline browser test covers a desktop window and an emulated touch viewport. Set `CHROMIUM_PATH` to select an existing Chromium executable.
+Pass `--rebuilt` to either test script to check `build/` instead of `model/`. The geometry test checks the embedded GLB, packed texture contents, panel motion, mirror clearance, sightlines through the grille and cockpit parts. The browser test covers a desktop window and an emulated touch viewport. Pass `--url http://127.0.0.1:8000/` to `tests/check_viewer.py` to test the hosted build instead. Set `CHROMIUM_PATH` to select an existing Chromium executable.
 
 To render an inspection set from a rebuilt scene, run `python blender/study.py rebuilt full hero mounted mirrorProfile cornerL driver panel door console`. Images are written to `build/previews/`.
 

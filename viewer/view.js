@@ -1,6 +1,7 @@
 import {makeHazards} from './hazards.js'
 import {makeLights} from './lights.js'
 import {makeMirrors} from './reflect.js'
+import {loadOnline,showRetry} from './pages.js'
 import * as T from 'three'
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
@@ -64,7 +65,9 @@ async function start(){
  ctl.maxPolarAngle=Math.PI*.5-.006
  ctl.minDistance=2.3;ctl.maxDistance=28
  ctl.zoomSpeed=.84
- const data=Uint8Array.from(atob(el('data').textContent),c=>c.charCodeAt(0))
+ const data=__PAGES__
+   ? await loadOnline(JSON.parse(el('data').textContent))
+   : Uint8Array.from(atob(el('data').textContent),c=>c.charCodeAt(0))
  el('data').remove()
  const dataModel=await new GLTFLoader().parseAsync(data.buffer,'')
  const car=dataModel.scene
@@ -591,4 +594,8 @@ async function start(){
  spinButton.disabled=false
  el('status').remove()
 }
-start().catch(e=>{console.error(e); el('status').textContent='To view the car, enable WebGL 2 in your browser or open the GLB file in a 3D editor.'})
+start().catch(e=>{
+ console.error(e)
+ if(__PAGES__ && document.querySelector('canvas'))return showRetry()
+ el('status').textContent='To view the car, enable WebGL 2 in your browser or open the GLB file in a 3D editor.'
+})

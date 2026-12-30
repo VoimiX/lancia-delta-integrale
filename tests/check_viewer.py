@@ -1,31 +1,46 @@
-"""Exercise the offline viewer in desktop Chromium and an emulated touch viewport."""
+"""Exercise the offline or hosted viewer in desktop Chromium and an emulated touch viewport."""
 import sys
 sys.stdout.reconfigure(encoding='utf-8')
 sys.stderr.reconfigure(encoding='utf-8')
 
+import argparse
 import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
+parser = argparse.ArgumentParser(description=__doc__)
+source = parser.add_mutually_exclusive_group()
+source.add_argument('--rebuilt', action='store_true')
+source.add_argument('--url', help='Hosted viewer URL, e.g. http://127.0.0.1:8000/')
+options = parser.parse_args()
 root = Path(__file__).resolve().parents[1]
-folder = root / ('build' if '--rebuilt' in sys.argv else 'model')
-viewer = folder / 'Delta-Integrale-Martini.html'
-reports = root / 'build' / 'tests'
+folder = root / ('build' if options.rebuilt else 'model')
+viewer = options.url or (folder / 'Delta-Integrale-Martini.html').as_uri()
+reports = root / 'build' / ('tests-online' if options.url else 'tests')
 reports.mkdir(exist_ok=True, parents=True)
 
 
 def check(browser, phone):
     width, height = (390, 844) if phone else (1080, 720)
     mode = 'phone' if phone else 'desktop'
-    page = browser.new_page(viewport={'width': width, 'height': height}, offline=True,
+    page = browser.new_page(viewport={'width': width, 'height': height}, offline=not options.url,
                             is_mobile=phone, has_touch=phone, reduced_motion='reduce')
     page.set_default_timeout(90000)
     errors = []
+    page.on('download', lambda d: errors.append('Unexpected download: ' + d.suggested_filename))
+    if options.url and phone:
+        # Exercise the uncompressed fallback on the second run.
+        page.add_init_script('delete window.DecompressionStream')
+    responses = []
+    page.on('response', lambda r: responses.append(r.url.split('?')[0]))
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.on('console', lambda m: errors.append(m.text[:300]) if m.type == 'error' else None)
-    page.goto(viewer.as_uri() + '#mirror')
+    page.goto(viewer + '#mirror')
     page.locator('#status').wait_for(state='detached')
     assert not errors, errors
+    if options.url:
+        suffix = '.glb' if phone else '.glb.gz'
+        assert len([r for r in responses if r.endswith(suffix)]) == 1, responses
     assert page.locator('html').get_attribute('lang') == 'en'
     assert page.locator('canvas').get_attribute('aria-label').startswith('Interactive 3D')
     assert page.locator('#views button').all_inner_texts() == [
@@ -173,15 +188,34 @@ def check(browser, phone):
     # Direct inspection links must also work in an already open tab.
     for fragment, interior in [('bracket', True), ('housing', False), ('left-mirror', False),
                                ('right-mirror', False), ('windshield', False), ('mirror', True)]:
-        page.goto(viewer.as_uri() + '#' + fragment)
+        page.goto(viewer + '#' + fragment)
         page.locator('#detail.selected').wait_for()
         spin.wait_for(state='hidden' if interior else 'visible')
         assert page.locator('header').is_hidden()
-    page.goto(viewer.as_uri())
+    page.goto(viewer + '#')
+    page.locator('#status').wait_for(state='detached')
     page.locator('header').wait_for()
+    assert spin.is_enabled()
     state()
     assert not errors, errors
     page.close()
+
+
+def check_retry(browser):
+    page = browser.new_page()
+    page.set_default_timeout(90000)
+    # A truncated response must offer a retry instead of leaving a blank canvas.
+    page.route('**/*.glb*', lambda route: route.fulfill(status=200, body=b'glTF'), times=1)
+    page.goto(viewer)
+    retry = page.get_by_role('button', name='Try again')
+    retry.wait_for()
+    assert page.locator('nav').is_hidden()
+    retry.click()
+    page.locator('#status').wait_for(state='detached')
+    page.locator('#Spin').wait_for()
+    assert page.locator('#Spin').is_enabled()
+    page.close()
+    print('Hosted retry passed.')
 
 
 with sync_playwright() as pw:
@@ -189,5 +223,7 @@ with sync_playwright() as pw:
     browser = pw.chromium.launch(headless=True, executable_path=os.getenv('CHROMIUM_PATH'), args=args)
     for phone in (False, True):
         check(browser, phone)
+    if options.url:
+        check_retry(browser)
     browser.close()
-    print('Offline viewer checks passed.')
+    print('Hosted viewer checks passed.' if options.url else 'Offline viewer checks passed.')
