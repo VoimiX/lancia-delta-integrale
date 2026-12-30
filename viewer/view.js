@@ -314,7 +314,7 @@ async function start(){
  detail.onchange=()=>{if(detail.value)set(Number(detail.value));detail.selectedIndex=0}
  const nav=document.querySelector('nav')
  const closeUps=new Map([['#panel',15],['#console',16],['#mirror',12],['#left-mirror',10],['#right-mirror',11],
-   ['#housing',19],['#bracket',20],['#fender',17],['#windshield',18],['#bumper',21],['#quarter',22]])
+   ['#housing',19],['#bracket',20],['#fender',17],['#windshield',18],['#bumper',21],['#quarter',22],['#handbrake',23]])
  let preset=closeUps.get(location.hash)??0,placing=false,exterior=true
  window.addEventListener('hashchange',()=>set(closeUps.get(location.hash)??0))
  function paint(){
@@ -379,7 +379,7 @@ async function start(){
  function positionCamera(i){
     placing=true
     exterior=i<4
-    spinButton.hidden=i===6||i===12||i===15||i===16||i===20
+    spinButton.hidden=i===6||i===12||i===15||i===16||i===20||i===23
     const bonnet=parts.get('Bonnet').t
     const doors=Math.max(parts.get('Door_L').t,parts.get('Door_R').t)
     const stretch=Math.max(bonnet,doors)
@@ -390,6 +390,28 @@ async function start(){
     camera.near=i===6 ? .068:.05
     camera.fov=26
     camera.updateProjectionMatrix()
+    if(i===23){
+       // A direct cabin link keeps the two levers in frame without adding a menu entry.
+       const eye=new T.Vector3(-.195,.89,.201)
+       ctl.target.set(-.051,.518,0)
+       const d=eye.distanceTo(ctl.target)
+       const span=T.MathUtils.clamp(.56*aspect,.52,1.08)
+       camera.near=.012
+       camera.fov=T.MathUtils.clamp(T.MathUtils.radToDeg(2*Math.atan(.5*span/(aspect*d))),42,112)
+       camera.updateProjectionMatrix()
+       const lift=Math.min(.14,nav.offsetHeight/innerHeight*.47)
+       camera.setViewOffset(innerWidth,innerHeight,0,innerHeight*lift,innerWidth,innerHeight)
+       ctl.minDistance=.317
+       ctl.maxDistance=.62
+       ctl.minAzimuthAngle=-1.05
+       ctl.maxAzimuthAngle=.40
+       ctl.minPolarAngle=.31
+       ctl.maxPolarAngle=.83
+       camera.position.copy(eye)
+       ctl.update()
+       placing=false
+       return
+    }
     if(i===16){
        ctl.target.set(-.408,.633,-.007)
        // Place the camera between the shifter and the console, even when zoomed out.
@@ -595,7 +617,7 @@ async function start(){
  ctl.addEventListener('change',()=>{
    if(placing)return
    if(spinning)setSpin(false)
-   if((preset>=0&&preset<6)||(preset>=10&&preset!==15&&preset!==16)){preset=-1;mark()}
+   if((preset>=0&&preset<6)||(preset>=10&&preset!==15&&preset!==16&&preset!==23)){preset=-1;mark()}
    schedule()
  })
  window.addEventListener('resize',fit)

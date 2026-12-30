@@ -34,6 +34,7 @@ views={
   'mirrorFace':((.088,-.335,1.107),(-.189,0,1.176),46,1),
   'mirrorRoof':((-.606,-.236,1.48),(-.292,.002,1.255),46,1),
   'bumper':((-2.968,-.973,.561),(-2.036,-.562,.403),60,1),
+  'handbrake':((-.195,-.201,.89),(-.051,0,.518),25,1),
   'rearQuarter':((3.161,3.151,1.289),(1.359,.666,.682),71,1),
   'lower':((-2.407,-1.420,.744),(-2.01,-.73,.516),60,1),
   'lowerSide':((-1.914,-1.47,.592),(-1.926,-.80,.535),52,1),
@@ -55,11 +56,11 @@ views={
 base_exposure=scene.view_settings.exposure
 for k in sys.argv[1:]:
     if k not in views:continue
-    scene.cycles.samples=20 if large and k in ('hero','bumper','rearQuarter') else (10 if large else 4)
+    scene.cycles.samples=20 if large and k in ('hero','bumper','rearQuarter','handbrake') else (10 if large else 4)
     if large:
         scene.render.resolution_x=1920 if k=='hero' else 1440
         scene.render.resolution_y=1200 if k=='hero' else 900
-    scene.view_settings.exposure=base_exposure+(.68 if k=='console' else .45 if k in ('mirrorProfile','driver') else 0)
+    scene.view_settings.exposure=base_exposure+(.68 if k=='console' else .18 if k=='handbrake' else .45 if k in ('mirrorProfile','driver') else 0)
     a,b,f,fr=views[k]
     scene.frame_set(fr)
     cam.location=a
@@ -67,5 +68,20 @@ for k in sys.argv[1:]:
     cam.data.lens=f
     name=k+'.png'
     scene.render.filepath=str(reports/name)
+    # A small studio softbox lights only this inspection render. It is
+    # never saved to the car or exported to the browser.
+    if k=='handbrake':
+        fill=bpy.data.lights.new('Tunnel fill','AREA')
+        fill.energy=4.2
+        fill.shape='RECTANGLE'
+        fill.size=.34
+        fill.size_y=.105
+        lamp=bpy.data.objects.new('Tunnel fill',fill)
+        scene.collection.objects.link(lamp)
+        lamp.location=(-.192,.042,1.022)
+        lamp.rotation_euler=(Vector((.008,0,.47))-lamp.location).to_track_quat('-Z','Y').to_euler()
     bpy.ops.render.render(write_still=True)
+    if k=='handbrake':
+        bpy.data.objects.remove(lamp,do_unlink=True)
+        bpy.data.lights.remove(fill)
 print('Preview ready')

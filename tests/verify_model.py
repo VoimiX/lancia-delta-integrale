@@ -149,6 +149,42 @@ for y,front in [(-.344,-.209),(.344,-.179)]:
     print('Seat nose',y,pos,obj.name)
     assert abs(pos.x-front)<.001 and 'Cockpit' in obj.name
     assert pos.x-(-.458)>.245
+# The low handbrake angles up towards the nose. Probe with the seats in
+# place to catch a blocked sightline as well as a displaced grip or pivot.
+def tunnel_hit(eye,target):
+    ray=Vector(target)-Vector(eye)
+    hit,pos,n,idx,obj,mat=scene.ray_cast(dg,Vector(eye),ray.normalized(),distance=ray.length+.002)
+    assert hit and obj.users_collection[0].name.startswith('09'),(eye,target,obj)
+    return pos,obj.data.materials[obj.data.polygons[idx].material_index].name
+
+tip,grip=tunnel_hit((-.045,.008,.78),(-.045,.008,.51))
+heel,sleeve=tunnel_hit((.020,.008,.78),(.020,.008,.48))
+ball,resin=tunnel_hit((-.143,-.011,.92),(-.143,-.011,.68))
+assert grip==sleeve=='Cockpit • antislip rubber' and resin=='Selector • polished resin'
+assert .539<tip.z<.545 and .718<ball.z<.725 and ball.z-tip.z>.17
+assert abs(math.degrees(math.atan2(tip.z-heel.z,heel.x-tip.x))-26)<.3
+eye=(-.195,-.201,.89)
+for pt,finish in [((-.143,-.011,.699),'Selector • polished resin'),
+                  ((-.045,.008,.526),grip),((.063,.008,.473),'Cockpit • satin stainless')]:
+    pos,material=tunnel_hit(eye,pt)
+    assert material==finish,(pt,pos,material)
+up=Vector((.027,-.009,.191)).normalized()
+for h,r,finish in ((0,.024,resin),(.060,.028,'Cockpit • satin stainless'),(.135,.008,'Gunmetal')):
+    target=Vector((-.143,-.011,.699))-up*h
+    pos,material=tunnel_hit(target+Vector((0,.079,0)),target)
+    assert material==finish and abs((pos-target).length-r)<.0008,(h,material,pos)
+print('Low handbrake, slim selector shaft, collar, ball and cabin sightlines checked')
+
+# Front and rear wheel openings on both sides must be clear of the old
+# rectangular mud flaps and the fasteners that used to project past the arch.
+for side in (-1,1):
+    for x in (-.885,1.59):
+        for z,stop in ((.09,.62),(.13,.62),(.245,.858)):
+            for offset in (-.01,0,.01,.02):
+                hit,pos,n,idx,obj,mat=scene.ray_cast(dg,Vector((x+offset,side*1.04,z)),
+                                                    Vector((0,-side,0)),distance=1.04-stop)
+                assert not hit,(side,x+offset,z,pos,obj)
+print('All four wheel openings clear of projecting flaps and retainers')
 print('Frame corner junction')
 for side in [-1,1]:
     for radius,cz,cy,angle in [(.010,.716,.39-.002-.010*math.sqrt(1.04),0),(.014,.544,.390-.182*.2-.014*math.sqrt(1.04),-90)]:

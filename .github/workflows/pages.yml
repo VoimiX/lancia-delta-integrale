@@ -8,6 +8,11 @@ on:
       - 'model/Delta-Integrale-Martini.glb'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
+    inputs:
+      x64:
+        description: Use an x64 runner for both jobs
+        type: boolean
+        default: false
 
 permissions: {}
 
@@ -18,7 +23,7 @@ concurrency:
 jobs:
   build:
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.x64 && 'ubuntu-latest' || 'ubuntu-24.04-arm' }}
     permissions:
       contents: read
     steps:
@@ -48,7 +53,7 @@ jobs:
 
   deploy:
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.x64 && 'ubuntu-latest' || 'ubuntu-24.04-arm' }}
     permissions:
       pages: write
       id-token: write

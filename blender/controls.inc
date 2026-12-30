@@ -33,28 +33,9 @@ for z in seq(-.104,.104,6):
     block('Footrest • rubber',(-.622-z*sin(.52),.342,.427+z*cos(.52)),(.007,.411,.013),knurl,.002,(0,-.52,0))
 merge_parts()
 group('09   /   Shift linkage and safety equipment')
-# Six-speed lever seated in a pleated gaiter on the central tunnel.
-block('Shifter • mount',(-.176,0,.421),(.193,.164,.03),steel,.011)
-block('Shifter • retaining frame',(-.176,0,.438),(.177,.152,.01),brushed,.004)
-for x in [-.25,-.102]:
-    for y in [-.062,.062]:cap((x,y,.445),ez,.005,steel)
-for i in range(5):
-    r=.067-i*.0105
-    spin('Selector • boot',(-.176+i*.003,0,.442+.010*i),ez,[(r,0),(r+.002,.005),(r,.008),(r-.011,.012)],knurl,56,True,True)
-sh=V((-.125,-.024,.680))
-lo=V((-.164,0,.478))
-v=(sh-lo).normalized()
-rod('Selector • shaft',lo,sh,.012,brushed,32)
-cyl('Reverse collar',sh-v*.068,v,.019,.049,steel,36,.002)
-ring('Reverse • ring',sh-v*.053,v,.021,.005,al)
+exec((P/'tunnel.inc').read_text(encoding='utf-8-sig'))
 knob=material('Selector • polished resin','131417',.19,.25,coat=.36)
-spin('Selector • knob',sh,ez,[(.032*cos(a),.032*sin(a)) for a in seq(-pi/2+.03,pi/2-.02,32)],knob,64,True,True)
-ring('Knob • ferrule',sh-v*.031,v,.013,.002,chrome)
-block('Hydraulic brake',(.019,.032,.44),(.122,.047,.064),steel,.008)
-cyl('Brake pivot',(.02,.031,.459),ey,.019,.069,al,32,.002)
-rod('Handbrake',(.02,.034,.455),(-.019,.034,.644),.011,steel,24)
-rod('Handbrake • grip',(-.007,.034,.584),(-.027,.034,.683),.019,grip,32)
-cyl('Handbrake • release',(-.027,.034,.685),ez,.009,.017,al,24)
+tunnel_controls(brushed,knurl,knob)
 # Red extinguisher secured in two cradles ahead of the passenger seat.
 c=V((-.307,.367,.365))
 block('Fire bottle tray',c-.059*ez,(.118,.361,.025),steel,.006)

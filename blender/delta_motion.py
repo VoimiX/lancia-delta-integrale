@@ -294,10 +294,19 @@ for s in sides:
         i=j;prev=zs
     mesh('Evoluzione • flared side panels',verts,fs,sideDecal(s),uv,True,ey*s)
     for cx in axles:
-        q=[(cx-R-.012,.179)]+[(cx-R*cos(t),zc+R*sin(t)) for t in seq(0,pi,112)]+[(cx+R+.012,.179)]
-        grid('Rolled arch lip',q,[0,.008,.024],lambda p,h:sidept(*p,s,-h),white,None)
-        line('Wheel opening edge',[sidept(x,z,s,-.001) for x,z in q],.0035,gap)
-        grid('Inner wheel housing',q,[.585,.855],lambda p,w:(p[0],s*min(w,sy(*p)-.015),p[1]),trim)
+        q=[(cx-R-.012,.179)]+[(cx-R*cos(t),zc+R*sin(t)) for t in seq(0,pi,112)]
+        if cx==axles[1]:
+            # Roll the end of the liner under the bumper's curved lower edge.
+            q.extend((rear_arch_limit(z)+dx,z) for z,dx in
+                     ((.260,0),(.223,0),(.207,.0005),(.197,.002),(.192,.004),(.190,.008)))
+        else:
+            q.append((cx+R+.012,.179))
+        def lip_inset(x,z):
+            if cx!=axles[1] or x<=cx or z>=zc:return 0
+            return ler(z,[(.19,.018),(.197,.009),(.223,.005),(.26,.003),(zc,0)])
+        grid('Rolled arch lip',q,[0,.008,.024],lambda p,h:sidept(*p,s,-h-lip_inset(*p)),white,None)
+        line('Wheel opening edge',[sidept(x,z,s,-.001-lip_inset(x,z)) for x,z in q],.0035,gap)
+        grid('Inner wheel housing',q,[.585,.855],lambda p,w:(p[0],s*min(w,sy(*p)-.015-lip_inset(*p)),p[1]),trim)
         cyl('Arch • light trap',(cx,.589*s,zc+.044),ey,.302,.04,deep,56)
     block('Sill • aero extension',(-.031,s*.785,.206),(1.696,.079,.104),white,.023)
     block('Sill • return',(-.031,s*.785,.165),(1.66,.08,.019),blk)
@@ -360,11 +369,6 @@ for s in sides:
         cyl('Lock cylinder',(x-.067,s*(w+.02),.753),ey,.009,.006,chrome)
     use(body)
     cyl('Repeaters',sidept(-.86,.706,s,.004),ey,.021,.019,amber,24,.004)
-    block('Mud flap • rear',(1.59,s*.77,.183),(.023,.221,.245),red,.007,(0,-.093,0))
-    block('Mud flap • front',(-.885,s*.77,.174),(.019,.213,.216),red,.007,(0,-.075,0))
-    for x in [-.89,1.59]:
-        block('Mud flap • retainer',(x+.012,s*.77,.245),(.012,.199,.025),steel)
-        for dy in [-.076,0,.076]:cyl('Rivet',(x+.02,s*.77+dy,.245),ex,.006,.007,chrome,12)
 block('Floorpan',(-.043,0,.23),(3.67,1.201,.13),trim,.025)
 block('Passenger cell floor',(-.04,0,.229),(1.761,1.53,.125),blk,.025)
 for x in axles:
@@ -649,9 +653,8 @@ for v in [ey,-ey,ey.cross(axis)]:rod('Wheel spoke',ctr,ctr+v*.154,.016,steel)
 cyl('Steering boss',ctr,axis,.042,.054,blk)
 cyl('Horn',ctr+axis*.031,axis,.022,.011,gold)
 block('Transmission tunnel',(-.071,0,.335),(.965,.173,.155),blk,.04)
-rod('Gear lever',(-.19,0,.374),(-.151,0,.644),.012,al)
-cyl('Shift knob',(-.151,0,.65),ez,.029,.067,blk,28,.02)
-rod('Handbrake',(.053,.046,.404),(-.036,.046,.661),.017,blk)
+exec((P/'tunnel.inc').read_text(encoding='utf-8-sig'))
+tunnel_controls(al,rubber,blk)
 block('Mirror • interior',(-.226,0,1.179),(.044,.222,.069),blk,.02)
 rod('Mirror • stem',(-.236,0,1.183),(-.181,0,1.296),.009,blk)
 cyl('Spare • rubber',(1.008,0,.718),ez,.295,.168,rubber,56,.031)

@@ -203,11 +203,14 @@ def check(browser, phone):
     # Direct inspection links must also work in an already open tab.
     for fragment, interior in [('bracket', True), ('housing', False), ('left-mirror', False),
                                ('right-mirror', False), ('windshield', False), ('bumper', False),
-                               ('quarter', False), ('mirror', True)]:
+                               ('quarter', False), ('handbrake', True), ('mirror', True)]:
         page.goto(viewer + '#' + fragment)
         page.locator('#detail.selected').wait_for()
         spin.wait_for(state='hidden' if interior else 'visible')
         assert page.locator('header').is_hidden()
+        if fragment == 'handbrake':
+            snapshot('handbrake')
+            state()
     page.goto(viewer + '#')
     page.locator('#status').wait_for(state='detached')
     page.locator('header').wait_for()
