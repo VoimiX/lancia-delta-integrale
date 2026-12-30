@@ -4,6 +4,8 @@
 
 [Download the complete project](https://github.com/VoimiX/lancia-delta-integrale/archive/refs/heads/main.zip) or [download the standalone viewer](https://raw.githubusercontent.com/VoimiX/lancia-delta-integrale/main/model/Delta-Integrale-Martini.html). If your browser shows the HTML source, save the file with the `.html` extension.
 
+**All improvements are welcome!** Feel free to suggest changes or submit a pull request.
+
 ## The car behind the model
 
 This model recreates the **[Lancia Delta HF Integrale 16V Evoluzione](https://www.media.stellantis.com/em-en/lancia/press/lancia-synonymous-with-rally-in-the-world)** in Group A rally trim. Didier Auriol and co-driver Bernard Occelli drove [Martini Racing’s No. 4](https://www.juwra.com/monte_carlo_1992_entries.html) to [victory in the 60th Rallye Automobile de Monte-Carlo](https://acm.mc/en/edition/93rd-rallye-automobile-monte%E2%80%91carlo/fan-experience/honours/) in January 1992. [A period photograph on the Col de Turini](https://www.gettyimages.ie/detail/news-photo/didier-auriol-and-co-driver-navigator-bernard-occelli-from-news-photo/2174174031) shows the car in its white, red and blue livery.
