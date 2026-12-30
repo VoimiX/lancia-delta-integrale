@@ -61,6 +61,84 @@ from mathutils import Vector
 scene.frame_set(1)
 bpy.context.view_layer.update()
 dg=bpy.context.evaluated_depsgraph_get()
+
+# Check the actual cage triangles after joining and exporting. A disconnected
+# bar is a separate island even if Blender joined it into the same object.
+def validate_cage():
+    from mathutils.bvhtree import BVHTree
+    from collections import defaultdict
+    cage=[ob for ob in objects if ob.active_material.name.startswith('Cage • ')]
+    tubes,=[ob for ob in cage if ob.active_material.name=='Cage • satin silver']
+    assert all(ob.users_collection[0].name.startswith('03') for ob in cage)
+    verts=[tubes.matrix_world@v.co for v in tubes.data.vertices]
+    faces=[tuple(f.vertices) for f in tubes.data.loop_triangles]
+    parent=list(range(len(verts)))
+    def label(i):
+        while parent[i]!=i:
+            parent[i]=parent[parent[i]]
+            i=parent[i]
+        return i
+    def connect(i,j):
+        parent[label(i)]=label(j)
+    for i,j,k in faces:
+        connect(i,j)
+        connect(i,k)
+    pieces=defaultdict(list)
+    for f in faces:pieces[label(f[0])].append(f)
+    # Intersect separate tube surfaces. Count contact only at a physical joint.
+    trees=[]
+    for i,triangles in pieces.items():
+        local={v:idx for idx,v in enumerate(sorted({a for face in triangles for a in face}))}
+        tree=BVHTree.FromPolygons([verts[v] for v in local],
+              [tuple(local[v] for v in t) for t in triangles],all_triangles=True)
+        for j,other in trees:
+            if tree.overlap(other):connect(i,j)
+        trees.append((i,tree))
+    groups={label(i) for i in pieces}
+    assert len(groups)==1,('Suspended components',[(i,verts[i]) for i in groups])
+    metal=BVHTree.FromPolygons(verts,faces,all_triangles=True)
+    for s in (-1,1):
+        for x in (-.679,-.114,.478):
+            # Cast up from inside the floor. Every flange is seated into the floorpan.
+            point=Vector((x,s*.623,.235))
+            foot=metal.ray_cast(point,Vector((0,0,1)),.085)[0]
+            assert foot and .285<foot.z<.2915,(point,foot)
+        for x,z in [(-.679,.429),(.478,.428),(-.28,.511)]:
+            hit=metal.ray_cast(Vector((x,s*.75,z)),Vector((0,-s,0)),.20)[0]
+            assert hit and abs(s*hit.y-.643)<.00025,(x,s,z,hit)
+        pos=metal.ray_cast(Vector((-.114,s*.75,.67)),Vector((0,-s,0)),.20)[0]
+        assert pos is None,('Old high door crossing',pos)
+    print('Joined cage',len(pieces),'pieces, floor mounts and door bars verified')
+
+    def surface(items):
+        points=[]
+        tris=[]
+        for ob in items:
+            if ob.type!='MESH':continue
+            base=len(points)
+            transform=ob.matrix_world.copy()
+            points.extend(transform@v.co for v in ob.data.vertices)
+            tris.extend(tuple(base+v for v in tri.vertices) for tri in ob.data.loop_triangles)
+        return BVHTree.FromPolygons(points,tris,all_triangles=True)
+
+    assembly=surface(cage)
+    for frame in (1,2,4,8,12,16,19,33,78):
+        scene.frame_set(frame)
+        for name in ('Door_L','Door_R'):
+            door=surface(bpy.data.collections[name].objects)
+            assert not door.overlap(assembly),('Door cuts into cage',name,frame)
+    # With the doors open the waist strip must leave with the sash. A fixed
+    # closed loop across the empty window opening used to look like a stray bar.
+    scene.frame_set(33)
+    for s in (-1,1):
+        for x in (-.46,-.32,-.20,-.04,.04):
+            for z in (.843,.849,.855,.861,.867,.873,.879):
+                hit,pos,_,_,obj,_=scene.ray_cast(dg,Vector((x,s*.801,z)),Vector((0,-s,0)),distance=.110)
+                assert not hit,('Strip across doorway',s,obj,pos)
+    scene.frame_set(1)
+    print('Both doors clear the cage including the handles and the A-pillar sleeves')
+validate_cage()
+
 def trace(y,z,slope=0):
     direction=Vector((1,slope,0)).normalized()
     hit,pos,n,idx,obj,mat=scene.ray_cast(dg,Vector((-2.051,y,z))-direction*.19,direction,distance=.65)

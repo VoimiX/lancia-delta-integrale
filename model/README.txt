@@ -1,142 +1,275 @@
-Lancia Delta HF Integrale Evoluzione • Martini Racing • № 4
+Lancia Delta HF Integrale Evoluzione • Martini Racing • No. 4
 Monte-Carlo 1992 • D. Auriol / B. Occelli
 
-Прототип модели
+Getting started
+===============
 
-За основу взята раллийная Lancia Delta HF Integrale 16V Evoluzione группы A в цветах Martini Racing. На этой машине под номером 4 Дидье Ориоль и штурман Бернар Оккелли выиграли 60-е ралли Монте-Карло в январе 1992 года.
+Open Delta-Integrale-Martini.html in a browser with WebGL 2. The offline
+file contains all the geometry, artwork and controls. You can also view
+the car online at https://voimix.github.io/lancia-delta-integrale/
+
+Drag to orbit the car. Scroll or pinch to zoom. Select Overview to return
+to the starting view. The doors, hood, lights and hazards keep their state.
+
+Select Start in the upper right to rotate the car. One turn takes about
+36 seconds. Stop holds the current angle. Start resumes the rotation.
+Starting from an exterior close-up returns to the full car first. The
+rotation control is hidden in the cockpit, at the instruments, center
+console, handbrake, rearview mirror and mirror bracket. Dragging the car
+or choosing another view stops rotation.
+
+Click or tap either front door or the hood to open or close it. The buttons
+work independently, including while the car rotates.
+
+Lights and hazards
+------------------
+
+Click any of the four headlight lenses to toggle all four lamps. The Lights
+button does the same. Select Headlights for a close-up and drag to see
+the highlights move over the curved glass.
+
+Select Hazards or click any amber indicator. The front, side and rear
+indicators flash in sync. Repeat to turn them off. Hazards work independently
+of the headlights and rotation.
+
+In Details > Center console, look just below MARTINI RACING. Press the
+fourth black key from the left in the upper row. It carries a double
+triangle, moves inward and flashes with the indicators.
+
+Inspection views
+----------------
+
+Select Grille to see the gaps between the bars and the radiator core
+behind them. Move the camera sideways to see their depth. Select
+Taillights and zoom in on a corner to inspect the lens texture.
+
+Cockpit shows the driver's instruments, gear lever and navigator's
+equipment. The car also includes the pedals and the gearbox housing.
+Select Details > Dashboard to inspect the instrument surround.
+
+In Details, select A-pillar, Paint and side sill, Left mirror, Right mirror
+or Rearview mirror. Rotate the view to follow reflections on the glass
+and bodywork. Mirror housing shows the exterior fairing from the left
+pillar. Mirror bracket shows the mount under the roof. Windshield looks
+at the glass from outside.
+
+The side mirrors move with the doors. In close-up the HTML viewer renders
+reflections of the scene. From farther away it uses the studio lighting
+environment. Cycles calculates the reflections in Blender. How the GLB
+mirrors look in another application depends on its renderer.
+
+Select Details > Front fender to inspect the seam between the fender,
+headlight surround and hood with the hood open or closed. Choose Bumper
+inlets for the mesh beside the front indicator or Rear quarter for the
+joint between the fender and bumper.
+
+Add a fragment to the viewer address to go straight to a detail. For
+example, open Delta-Integrale-Martini.html#cage to see the driver's side.
+
+  #cage          Driver's door open, with the roll cage and sill in view
+  #cage-right    Passenger door open, with the opposite side in view
+  #handbrake     Handbrake and gear lever between the seats
+  #bumper        Front bumper inlets
+  #quarter       Rear quarter and taillight
+
+Model files
+===========
+
+The car contains 682,689 faces in Blender and 1,336,692 triangles in
+the GLB and browser viewer. These counts exclude the studio.
+
+The browser draws the car in real time with Three.js and WebGL 2. Vertex
+and fragment shaders handle geometry, materials and lighting. The viewer
+uses the browser's graphics driver, which may run on a GPU or fall back
+to software. The Blender previews use Cycles.
+
+The GLB contains three independent animation clips, Door_L, Door_R and
+Bonnet. On the Blender timeline, all three panels are closed at frame 1,
+open from frames 19 through 60 and closed again at frame 78. The HTML
+viewer adds the clickable controls, lights and flashing indicators.
+
+The car behind the model
+========================
+
+Didier Auriol and Bernard Occelli won the 60th Rallye Automobile de
+Monte-Carlo in January 1992 in Martini Racing's No. 4, a Group A Lancia
+Delta HF Integrale 16V Evoluzione.
 https://www.media.stellantis.com/em-en/lancia/press/lancia-synonymous-with-rally-in-the-world
 https://www.juwra.com/monte_carlo_1992_entries.html
 https://acm.mc/en/edition/93rd-rallye-automobile-monte%E2%80%91carlo/fan-experience/honours/
 https://www.gettyimages.ie/detail/news-photo/didier-auriol-and-co-driver-navigator-bernard-occelli-from-news-photo/2174174031
 
-Геометрия создана с нуля в Blender с помощью скриптов на Python. Пропорции кузова сверяли с чертежами Evoluzione в четырёх проекциях. Для деталей, которых не видно на архивных фотографиях машины № 4, использовали снимки других раллийных Delta группы A и схемы серийных деталей.
+The Python scripts build the geometry from scratch in Blender. Four-view
+drawings of the Evoluzione guided the proportions. For details hidden in
+the period photographs of No. 4, the model draws on other Group A Deltas
+and diagrams of production parts.
 
-Без студийного окружения в модели 663 647 граней в Blender и 1 296 216 треугольников в GLB и браузере.
+Roll cage
+---------
 
-Управление
+The model follows the Abarth drawings in FIA homologation A-5448,
+extension 07/07 VO, pages 131–133 of the PDF. Each doorway has a low
+horizontal bar and two diagonals that meet at a sill mount. The front
+legs and main hoop meet the floor on flared feet. The returns around
+the opening follow the pillars and roof.
 
-Откройте Delta-Integrale-Martini.html в браузере с WebGL 2. Интернет для просмотра не требуется.
-Нажмите «Start» в правом верхнем углу, чтобы машина медленно вращалась вокруг вертикальной оси. Один оборот занимает около 36 секунд. Кнопка «Stop» фиксирует ракурс, следующий «Start» продолжает вращение.
-В салоне и на крупных планах панели приборов, центральной консоли, салонного зеркала и его крепления кнопка вращения скрыта. С наружного крупного плана «Start» сначала возвращает общий вид. Перетаскивание и выбор другого ракурса останавливают вращение. Двери, капот и фары можно переключать во время вращения.
-Щёлкните по передней двери или капоту, чтобы открыть или закрыть их. У каждой детали есть своя кнопка.
-Перетащите модель для поворота. Меняйте масштаб колесом мыши или жестом двумя пальцами.
-Щелчок или касание любой из четырёх передних фар включает весь комплект. Повторный щелчок выключает свет. Кнопка «Lights» делает то же самое. Включение фар доступно в HTML.
-Нажмите «Hazards» (красный треугольник) или щёлкните по любому оранжевому поворотнику. Передние, боковые и задние указатели мигают вместе. Повторное нажатие их выключает. Аварийка работает независимо от фар и вращения машины.
-В салоне нажмите чёрную клавишу с двойным треугольником. Она четвёртая слева в верхнем ряду прямо под MARTINI RACING. При включении клавиша утапливается и мигает вместе с поворотниками. Для крупного плана выберите «Details» → «Center console».
-Кнопка «Headlights» приближает оптику. При повороте камеры блики на выпуклых стёклах меняются.
-Кнопка «Grille» приближает передок. Поверните машину, чтобы увидеть сквозные ячейки и соты радиатора за ними.
-Кнопка «Taillights» показывает заднюю панель крупным планом. Приблизьте угол кузова колесом мыши, чтобы рассмотреть рассеиватель.
-В режиме «Cockpit» видны приборы пилота, рычаг переключения передач и оборудование штурмана. Педали и коробка передач остаются в 3D-модели.
-Для крупного плана щитка выберите «Details» → «Dashboard». Ракурс можно менять мышью.
-В меню «Details» также можно выбрать «A-pillar», «Paint and side sill», «Left mirror», «Right mirror» или «Rearview mirror». Поверните камеру, чтобы увидеть, как меняются отражения в стёклах и на кузове.
-В «Details» выберите «Mirror housing», чтобы рассмотреть корпус со стороны левой стойки, или «Mirror bracket», чтобы осмотреть крепление под крышей. В «Windshield» видна внешняя сторона лобового стекла. В «Front fender» можно осмотреть стык крыла, рамки фар и капота с открытым и закрытым капотом.
-В «Details» выберите «Bumper inlets» для осмотра сетки у переднего поворотника или «Rear quarter» для осмотра заднего крыла и стыка с бампером. К этим ракурсам ведут ссылки #bumper и #quarter.
-Наружные зеркала движутся вместе с передними дверями. В HTML на близком расстоянии отражается сама сцена. На дальнем плане используется отражение студийного окружения. В Blender отражения рассчитывает Cycles. В сторонних программах вид зеркала в GLB зависит от возможностей рендера.
-Кнопка «Overview» возвращает исходный ракурс, сохраняя положение дверей, капота и состояние фар и аварийки.
+The FIA lists three cage options from January 1992. The door bars agree
+with the photographs of Auriol's Argentina car. The photographs of the
+Monte-Carlo winner do not identify its exact cage option. The roof and
+rear bracing follow the selected drawing. The locations of the joints,
+mounts, padding and harness anchors are estimates fitted to this model.
+https://historicdb.fia.com/node/62058
+https://historicdb.fia.com/sites/default/files/car_attachment/1731518401/homologation_form_number_5448_group_a.pdf#page=131
+https://www.lmpcars.com/image/img_0516.jpg
+https://www.lmpcars.com/image/img_0519.jpg
 
-В файле GLB три независимые анимации. В Blender движение можно посмотреть на шкале времени.
-В кадре 1 всё закрыто, с 19-го по 60-й кадр обе двери и капот открыты, в кадре 78 снова закрыты.
-Управление щелчками реализовано в HTML.
+Handbrake and gear lever
+------------------------
 
-Ручник и рычаг КПП
-
-Для крупного плана откройте HTML со ссылкой #handbrake. Рычаги неподвижны. За образец взяты фотографии машины Ориоля с ралли Аргентины 1992 года. На ней ручник расположен низко между креслами и наклонён вперёд. У рычага КПП видны тонкий тёмный шток, широкое светлое кольцо, чёрная шарообразная рукоятка и гофрированный чехол.
+The #handbrake view shows both levers. They are static. Photographs of
+Auriol's 1992 Rally Argentina car show a low, forward-angled handbrake
+with a flat grip. The taller shifter has a slim dark shaft, a broad silver
+collar, a black ball and a rubber gaiter.
 https://www.lmpcars.com/2010/04/24/lancia-delta-integrale-gra/
 https://www.lmpcars.com/image/img_0516.jpg
 https://www.lmpcars.com/image/img_0519.jpg
 
-Форму кронштейна восстановили по фотографии реплики механизма Group A. На записи из машины № 4 в Монте-Карло тоннель остался ниже границы кадра. Точные размеры рычагов, их наклон и крепления на этом автомобиле неизвестны.
+A reproduction Group A mechanism guided the design of the handbrake
+bracket. The Monte-Carlo on-board footage leaves the lower tunnel out
+of frame. The precise dimensions, angles and fittings on No. 4 are unknown.
 https://www.mccrally.com/products/handbrake-group-a-abarth
 
-Кузов и бамперы
+Bodywork and bumpers
+--------------------
 
-На боковых снимках машины № 4 на асфальте и в снегу нет длинных красных брызговиков. В модели воспроизведён этот вариант.
+The side photographs of No. 4 on asphalt and snow show the car without
+long red mud flaps. This model follows that configuration.
 https://www.girardoarchive.com/item/en/1/767994/Rally%20Montecarlo%20Monte%20Carlo%20%28MC%29%2023-28%2001%201992
 https://www.girardoarchive.com/item/en/1/767990/Rally%20Montecarlo%20Monte%20Carlo%20%28MC%29%2023-28%2001%201992
 
-Форму вставок рядом с передними поворотниками и переход от заднего крыла к фонарю сверили со снимками машины № 4 на ралли Монте-Карло 1992 года.
+Monte-Carlo photographs show the inserts beside the front indicators
+and how the rear fender meets the taillight.
 https://www.girardoarchive.com/item/en/1/767993/Rally%20Montecarlo%20Monte%20Carlo%20%28MC%29%2023-28%2001%201992
 https://www.girardoarchive.com/item/en/1/767989/Rally%20Montecarlo%20Monte%20Carlo%20%28MC%29%2023-28%2001%201992
 https://www.girardoarchive.com/item/en/1/767991/Rally%20Montecarlo%20Monte%20Carlo%20%28MC%29%2023-28%2001%201992
 
-Крупные планы других Delta помогли восстановить сетку, круглую деталь и стык бампера с аркой. Глубина вставок, крепёж и радиусы изгибов приблизительные.
+Close-ups of other Deltas show the mesh, the round fitting and the joint
+between the bumper and the wheel arch. The recess depth, fasteners and
+corner radii are approximate.
 https://www.lmpcars.com/image/img_0477.jpg
 https://images.collectingcars.com/019963/DSC09091.jpg?w=1920&q=75
 
-Приборная панель
+Dashboard and instruments
+-------------------------
 
-В новой версии верх торпедо и окантовка щитка выполнены с плавным переходом. Приборы углублены в общую рамку. Расположение дополнительного прибора, переключателей и надпись LANCIA сверены с записью из машины Ориоля и Оккелли на Монте-Карло 1992 года (00:32–00:44). Точный профиль и размеры по видео определить нельзя.
+The top of the dashboard flows into a common surround with recessed
+instruments. Auriol and Occelli's Monte-Carlo footage at 00:32–00:44
+shows the auxiliary gauge, switches and LANCIA lettering. It gives
+only a partial view of the profile and dimensions.
 https://www.dailymotion.com/video/xbjbdg
 
-Клавиша аварийки в модели
+Hazard switch
+-------------
 
-У дорожной Delta кнопка D стоит четвёртой слева в ряду над регуляторами отопления. Форму чёрной клавиши и двойной белый треугольник воспроизвели по фотографии Delta Integrale Evoluzione Martini 6 1992 года.
+In the road car's manual, switch D is fourth from the left in the row
+above the heater controls. A photograph of a 1992 Delta Integrale
+Evoluzione Martini 6 provided the shape of the black key and its double
+white triangle.
 https://www.notice-facile.com/en/manual/1315340/lancia%2Bdelta-1991
 https://2.bp.blogspot.com/-YtwwwBl5Sqw/UySSKD3pr6I/AAAAAAAAD7E/OQfi0F9153s/s1600/IMG_0827.JPG
 
-На фотографии другой Delta Group A под надписью MARTINI RACING находятся тумблеры. Для интерактивной модели клавишу встроили в их верхний ряд. Её точное место на машине № 4, размеры, ход и подсветка остаются предположением.
+A photograph of another Group A car shows toggle switches under MARTINI
+RACING. The viewer places the key in their upper row. Its location on
+No. 4, size, travel and illumination are estimates.
 https://www.lmpcars.com/image/img_0515.jpg
 
-В правилах FIA для Group A за 1992 год требования к органам управления и световой сигнализации приведены в приложении J, ст. 255, пунктах 5.7.4 и 5.8.5. Конкретное место клавиши аварийки в этих пунктах не указано.
+The 1992 FIA Group A rules cover controls and lighting in Appendix J,
+Article 255, sections 5.7.4 and 5.8.5. These clauses do not specify
+where the hazard switch must sit.
 https://historicdb.fia.com/sites/default/files/regulations/1440578063/appendix_j_1992.pdf#page=33
 
-Форму приборной панели, педального узла и задних фонарей сверили с той же раллийной Integrale группы A из галереи LMP Cars.
+Interior and taillights
+-----------------------
+
+The same Group A Integrale at LMP Cars supplied references for the
+dashboard, pedal box and taillights.
 https://www.lmpcars.com/image/img_0512.jpg
 https://www.lmpcars.com/image/img_0548.jpg
 
-Дополнительная сверка формы фонарей и белой панели сзади по фотографиям раллийных машин
+Additional rally car photographs show the taillights and white rear panel.
 https://girardo.com/car/1990-lancia-delta-hf-integrale-16v-group-a/
 https://images.collectingcars.com/019963/DSC09089.jpg?q=75&w=1920
-Автомобиль Clubman Group A с последнего снимка подготовлен к соревнованиям в 2008 году на базе Delta 1992 года.
+
+The Clubman Group A car in the second photograph was prepared for
+competition in 2008 from a 1992 Delta.
 https://collectingcars.com/for-sale/1992-lancia-delta-hf-integrale-evo
 
-Положение кресел, маркировка переключателей, показания приборов, расстановка наклеек и форма картера КПП приблизительные. Точные размеры и комплектацию машины № 4 по этим снимкам установить нельзя.
-Педали и приборы статичны. Модель КПП передаёт внешний вид агрегата без внутренних шестерён.
+The seat positions, switch labels, instrument readings, sponsor placements
+and gearbox casing are approximate. These photographs do not establish the
+exact dimensions or equipment of No. 4. The pedals and instruments are
+static. The gearbox model shows its casing only.
 
-Зеркала
+Mirrors
+-------
 
-Архив Girardo, Монте-Карло 1992 года, экипаж Ориоль и Оккелли. Вид спереди и профиль помогают оценить, насколько плотно наружные зеркала примыкают к переднему углу окна. На кадре AFP со стороны пилота частично видна кромка стекла.
+Girardo's front and side views of Auriol and Occelli in Monte-Carlo show
+how closely the mirrors fit the forward corners of the windows. The AFP
+photograph shows part of the glass edge on the driver's side.
 https://www.girardoarchive.com/item/en/1/767994/Rally%20Montecarlo%20Monte%20Carlo%20%28MC%29%2023-28%2001%201992
 https://www.girardoarchive.com/item/en/1/767993/Rally%20Montecarlo%20Monte%20Carlo%20%28MC%29%2023-28%2001%201992
 https://www.girardoarchive.com/item/en/1/811710/Rally%20Montecarlo%20Monte%20Carlo%20%28MC%29%2023-28%2001%201992
 https://www.gettyimages.ie/detail/news-photo/french-rally-driver-didier-auriol-answers-journalists-on-news-photo/2180854619
 
-Гранёный корпус с нижним скосом, светлая окраска и тёмная окантовка стекла воспроизведены по крупным планам другой раллийной Integrale Group A. Две точки крепления выбраны по описанию реплики Scara73.
+The faceted housing, lower bevel, light finish and dark glass surround
+follow close-ups of another Group A Integrale. The two attachment points
+follow the description of a Scara73 reproduction.
 https://www.lmpcars.com/image/img_0506.jpg
 https://www.lmpcars.com/image/img_0537.jpg
 https://www.scara73.com/shop/lancia/delta/exterior-styling/delta-specchietti-gr-a/
 
-За основу салонного зеркала взяты схема и фотографии детали 176299180 серийной Delta и фото салона другой Group A. Основная опора идёт к крыше, дополнительная пружинная пластина упирается в резиновую подушку у лобового стекла.
+The rearview mirror draws on a diagram and photographs of production
+Delta part 176299180 and the cockpit of another Group A car. The main
+bracket attaches to the roof. A spring strip rests against a rubber pad
+by the windshield.
 https://www.agearicambi.it/agea_foto/foto/176299180.jpg
 https://www.agearicambi.it/dettart.jsp?idart=1045
 https://www.lmpcars.com/image/img_0515.jpg
 
-Размерного чертежа зеркал именно машины № 4 найти не удалось. Форма сечений, углы, размеры, цвет, крепёж и рычажок переключения остаются реконструкцией.
+No dimensioned drawing of the mirrors on No. 4 was available. Their
+cross sections, angles, dimensions, finish, fasteners and dimming lever
+are estimates.
 
-Оттенок краски и следы эксплуатации подобраны художественно. На боковинах, двери и капоте четыре небольшие вмятины глубиной от 2,6 до 3,6 мм. Локальные потёртости и точечные сколы включены в карты цвета и шероховатости. Эти повреждения придуманы для модели.
+Paint and wear
+--------------
 
-Ориентиры для кузова и моторного отсека
+The shade of white and the signs of use are artistic choices. The model
+has four shallow dents, 2.6 to 3.6 mm deep, on the side panels, door and
+hood. Color and roughness maps add local scuffs and small stone chips.
+The damage is fictional.
 
-Чертёж Evoluzione в четырёх проекциях
+Body and engine bay references
+------------------------------
+
+Four-view drawing of the Evoluzione
 https://getoutlines.com/blueprints/car/lancia/lancia-delta-hf-integrale-evoluzione.gif
 
-Чертёж кузова с видом сверху
+Body drawing with a plan view
 https://getoutlines.com/blueprints/car/lancia/lancia-delta-integrale-evo-1991.gif
 
-Руководство по кузову Delta HF Integrale 1991, контрольные размеры на странице 21 PDF
+1991 Delta HF Integrale body manual, reference dimensions on PDF page 21
 https://www.avtoitalia.ru/katalog/Lancia%20delta/Vol%202/12%20-%20Evo%201%20Bodywork.pdf#page=21
 
-Фото раллийного моторного отсека Group A, LMP Cars
+Group A engine bay, LMP Cars
 https://www.lmpcars.com/2010/04/24/lancia-delta-integrale-gra/
 https://www.lmpcars.com/image/img_0609.jpg
 
-Фары, решётка и крыло дорожной Martini 5, Sports Purpose
+Headlights, grille and front fender of a road-going Martini 5, Sports Purpose
 https://www.sports-purpose.com/cars-for-sale/1992-lacia-delta-integrale-evo-martini-5-6
 https://cdn.prod.website-files.com/6135eb06d089204de53703d4/615718b80f93e259b6a55ccf_5cd1885230cb091b3e78a1f5_01-for-sale-1992-Lacia-Delta-Integrale-EVO-Martini-5-bicester-heritage-oxfordshire-uk-sports-purpose-porsche-specialists.jpeg
 
-Бампер, поворотник и арка Martini 5, Collecting Cars
+Martini 5 bumper, indicator and wheel arch, Collecting Cars
 https://collectingcars.com/for-sale/1992-lancia-delta-hf-integrale-evoluzione-martini-5-1
 https://images.collectingcars.com/077277/exterior21.jpg?auto=format%2Ccompress&cs=srgb&fit=clip&q=85&w=2000
 
-Художественная модель. Форма кузова и отдельные узлы воссозданы по нескольким автомобилям.
-Моторный отсек, внутренние панели и ливрея имеют упрощения.
+This is an artistic reconstruction based on several cars. The engine
+bay, interior panels and livery include simplifications.

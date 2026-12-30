@@ -614,15 +614,10 @@ for s in sides:
 block('Rear wing • aerofoil',(1.252,0,1.399),(.217,1.188,.045),white,.02,(0,-.39,0))
 panel('Rear wing • lettering',(1.243,0,1.422),(0,1.11,0),(-.137,0,-.0564),tex['wing'])
 group('03   /   Cockpit and cage')
+exec((P/'cage.inc').read_text(encoding='utf-8-sig'))
+build_cage()
 for s in sides:
     block('Interior • door card',(.566,.741*s,.554),(.889,.064,.583),seat,.021)
-
-    path('Cage • main hoop',[(.318,s*.655,.288),(.318,s*.655,.867),(.316,s*.56,1.202),(.314,s*.492,1.264),(.314,0,1.276)],.025,matte)
-    path('Cage • front leg',[(-.64,s*.671,.309),(-.641,s*.665,.869),(-.164,s*.557,1.243),(-.106,s*.542,1.268),(.313,s*.53,1.268)],.023,matte)
-    rod('Cage • rear stay',(.31,s*.52,1.257),(1.381,s*.516,.665),.024,matte)
-    rod('Cage • door bar',(-.59,s*.68,.349),(.754,s*.667,.838),.021,matte)
-    rod('Cage • side impact',(-.56,s*.681,.797),(.532,s*.676,.329),.019,matte)
-    rod('Cage • cross brace',(.35+.027*s,s*.574,1.189),(.35+.027*s,-s*.64,.346),.023,matte)
     y=.344*s
     block('Bucket • base',(-.097,y,.404),(.484,.435,.144),seat,.058)
     block('Bucket • shell',(.109,y,.748),(.134,.433,.741),seat,.062,(0,.151,0))
@@ -634,10 +629,8 @@ for s in sides:
         block('Belt • pass-through',(.028,y+.094*k,.934),(.052,.109,.064),blk,.023)
         block('Harness • shoulder',(-.029,y+.088*k,.736),(.026,.06,.414),belt,.011,(0,.294,.04))
         block('Harness • buckle',(-.041,y+.088*k,.708),(.032,.068,.052),al,.007,(0,.294,.04))
-        block('Harness • tail',(.422,y+.087*k,.867),(.717,.051,.016),belt,.004,(0,.181,0))
+        harness_return(0,y+.087*k)
     cyl('Harness lock',(-.142,y,.522),ex,.044,.027,gold)
-for x,z,w in [(-.12,1.264,.535),(.34,.787,.651),(.334,.367,.654),(.766,.801,.578)]:
-    rod('Safety cage • cross tube',(x,-w,z),(x,w,z),.02,matte)
 block('Dashboard',(-.616,0,.752),(.316,1.399,.253),seat,.046)
 block('Binnacle',(-.5,-.35,.86),(.169,.429,.113),blk,.029)
 for j in range(5):

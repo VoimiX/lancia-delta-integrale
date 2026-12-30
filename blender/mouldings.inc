@@ -16,11 +16,21 @@ exec(source(src,'def front(t)','def winEdge(').replace('    ts=seq(a,b,20)',""" 
         ts=seq(0,lead,12)[:-1]+seq(lead,.926,12)[:-1]+seq(.926,1,12)"""))
 # Same spline for glass, recess and daylight opening. Trim offset is measured
 # across the glazing surface, so it remains flush even on raked pillars.
-def glazing_path(fn,cornerU,cornerV):
+def glazing_path(fn,cornerU,cornerV,jambs=None):
     # Rounded parametric corners, with uninterrupted moulding through each bend.
-    result=[]
+    def transition(u):
+        # Join the straight post to the sloping frame with matching tangents.
+        a=V(jambs[u])
+        b=a+.028*ez
+        d=V(fn(u,cornerV))
+        c=d-.034*(V(fn(u,cornerV+.001))-d).normalized()
+        return [a*(1-t)**3+3*b*t*(1-t)**2+3*c*t*t*(1-t)+d*t**3
+                for t in seq(0,1,18)]
+    result=transition(1)[:-1] if jambs else []
     q=[(0,0),(1,0),(1,1),(0,1)]
-    for i in range(4):
+    if jambs:
+        result.extend(fn(1,t) for t in seq(cornerV,1-cornerV,52)[:-1])
+    for i in range(2 if jambs else 0,4):
         x,y=q[i];u,v=q[(i+1)%4]
         p=lambda a,b:V((x+(a-x)*cornerU,y+(b-y)*cornerV))
         a=p(*q[i-1]);b=p(u,v);c=V((x,y))
@@ -28,6 +38,7 @@ def glazing_path(fn,cornerU,cornerV):
             result.append(fn(*(a*(1-t)**2+c*(2*t*(1-t))+b*t*t)))
         e=V((u+(x-u)*cornerU,v+(y-v)*cornerV))
         for t in seq(0,1,52)[:-1]:result.append(fn(*b.lerp(e,t)))
+    if jambs:result.extend(reversed(transition(0)))
     return result
 def mould(n,path,normal,section,m,loop=True):
     points=list(map(V,path));vs=[];faces=[]
@@ -84,11 +95,14 @@ for s in sides:
     edging=glazing_path(lambda u,v:ws(mix(F(.012+v*.964),A(.012+v*.964)+.019,u),.012+v*.964,s,-.006),.09,.072)
     mould('Sash return',edging,V((0,s,.28)),section(.006,.006,.014),blk)
     use(glazing)
-    # Return the fixed inner seal down both jambs instead of leaving ends at roof level.
-    path=glazing_path(lambda u,v:ws(mix(F(.011+v*.956)-.023,A(.011+v*.956)+.057,u),.011+v*.956,s,-.022),.106,.102)
-    reveal=glazing_path(lambda u,v:ws(mix(F(.012+v*.968)-.028,A(.012+v*.968)+.063,u),.012+v*.968,s,-.012),.12,.09)
-    mould('Pillar • pressed return',reveal,V((0,s,.29)),section(.012,.008,.024),white)
-    mould('Jamb weatherstrip',path,V((0,s,.3)),section(.011,.013,.012),trim)
+    # Only the moving sash has a beltline. Both fixed returns turn into
+    # their respective jambs, leaving the full doorway clear when open.
+    seals=((-.760,s*.710,.827),(.116,s*.710,.827))
+    posts=((-.771,s*.716,.826),(.134,s*.716,.826))
+    path=glazing_path(lambda u,v:ws(mix(F(.011+v*.956)-.023,A(.011+v*.956)+.057,u),.011+v*.956,s,-.022),.106,.102,seals)
+    reveal=glazing_path(lambda u,v:ws(mix(F(.012+v*.968)-.028,A(.012+v*.968)+.063,u),.012+v*.968,s,-.012),.12,.09,posts)
+    mould('Pillar • pressed return',reveal,V((0,s,.29)),section(.012,.008,.024),white,False)
+    mould('Jamb weatherstrip',path,V((0,s,.3)),section(.011,.013,.012),trim,False)
     sidePatch('A-pillar shadow line',s,lambda t:F(t)-.016,F,.003,1,gap,-.002)
     sidePatch('B-pillar cut',s,lambda t:A(t)+.039,lambda t:A(t)+.045,0,1,gap,.001)
     # One low folded rain channel runs from the scuttle, around both bends

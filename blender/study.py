@@ -47,6 +47,10 @@ views={
   'hero':((-6.71,-6.344,2.964),(-.191,0,.674),71,1),
   'console':((-.204,-.045,.679),(-.410,.002,.646),19.6,1),
   'door':((-.01,-1.035,1.112),(-.477,-.19,.768),35.5,33),
+  'cage':((.183,-1.893,.968),(-.320,-.565,.612),38,33),
+  'cageR':((.183,1.893,.968),(-.320,.565,.612),38,33),
+  'cageFoot':((-.219,-1.071,.663),(-.627,-.62,.414),49,33),
+  'rearCage':((1.466,.068,.982),(.466,0,.828),19,33),
   'side':((-.125,-.682,1.044),(-.440,-.225,.821),26,1),
   'panel':((.018,-.327,1.071),(-.453,-.232,.778),24,1),
   'angle':((-.129,-.663,1.082),(-.483,-.276,.817),30,1),
@@ -56,11 +60,11 @@ views={
 base_exposure=scene.view_settings.exposure
 for k in sys.argv[1:]:
     if k not in views:continue
-    scene.cycles.samples=20 if large and k in ('hero','bumper','rearQuarter','handbrake') else (10 if large else 4)
+    scene.cycles.samples=20 if large and k in ('hero','bumper','rearQuarter','handbrake','cage','cageR','cageFoot') else (10 if large else 4)
     if large:
         scene.render.resolution_x=1920 if k=='hero' else 1440
         scene.render.resolution_y=1200 if k=='hero' else 900
-    scene.view_settings.exposure=base_exposure+(.68 if k=='console' else .18 if k=='handbrake' else .45 if k in ('mirrorProfile','driver') else 0)
+    scene.view_settings.exposure=base_exposure+(.68 if k=='console' else .18 if k=='handbrake' else .45 if k in ('mirrorProfile','driver','cage','cageR','cageFoot','rearCage') else 0)
     a,b,f,fr=views[k]
     scene.frame_set(fr)
     cam.location=a

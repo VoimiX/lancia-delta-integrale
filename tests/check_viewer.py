@@ -211,6 +211,22 @@ def check(browser, phone):
         if fragment == 'handbrake':
             snapshot('handbrake')
             state()
+    # Each link opens its own door once. The inner panel must remain pickable
+    # past the cage. Resizing after a click or tap must leave the door closed.
+    for fragment, door, desktop_hit, touch_hit in [
+            ('cage', 'Door_L', (122, 380), (45, 378)),
+            ('cage-right', 'Door_R', (968, 401), (345, 368))]:
+        page.goto(viewer + '#' + fragment)
+        page.locator(f'#{door}[aria-pressed=true]').wait_for()
+        state(door)
+        snapshot(fragment)
+        hit(*(touch_hit if phone else desktop_hit))
+        settled()
+        state()
+        page.set_viewport_size({'width': width, 'height': height - 24})
+        state()
+        page.set_viewport_size({'width': width, 'height': height})
+        state()
     page.goto(viewer + '#')
     page.locator('#status').wait_for(state='detached')
     page.locator('header').wait_for()

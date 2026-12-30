@@ -38,12 +38,11 @@ def cap(c,n,r,m=brushed):
     cyl('Fastener',c,n,r,r*.67,m,6,.00045)
     cyl('Hex socket',V(c)+V(n)*r*.35,n,r*.46,r*.09,trim,6)
 group(cock)
-cab=source(src,"    block('Interior • door card'","    y=.344*s")
-cab=cab.replace('.318,','.488,').replace('.316,','.486,').replace('.314,','.484,').replace('.313,','.483,').replace('(.31,','(.48,').replace('.35+.027*s','.52+.027*s')
-shell=source(src,"    y=.344*s","    for k in sides:\n        block('Bucket • bolster'")+source(src,"    for k in sides:\n        block('Bucket • bolster'","for x,z,w in [(-.12")
-shell=shell.replace('(.422,y+.087*k,.867),(.717','(.294,y+.087*k,.868),(.443')
+exec((P/'cage.inc').read_text(encoding='utf-8-sig'))
+build_cage()
+shell=source(src,"    y=.344*s","        harness_return(0,")
 for s in sides:
-    exec('if True:\n'+cab)
+    block('Interior • door card',(.566,.741*s,.554),(.889,.064,.583),seat,.021)
     slide=.130 if s<0 else .160
     before=len(collection.objects)
     exec('if True:\n'+shell)
@@ -58,11 +57,9 @@ for s in sides:
         for z in [.738,.693]:
             block('Adjuster • roller',(slide-.061,y+.088*side,z),(.011,.072,.009),brushed,.003,(0,.29,.04))
         beam('Lap belt',(slide-.174,y+side*.202,.453),(slide-.15,y+side*.017,.512),.045,.009,belt)
-    rod('Cage • padding',(-.57,s*.649,.923),(-.232,s*.574,1.183),.032,knurl,28)
+        harness_return(slide,y+.087*side)
     cyl('Harness lock • dial',(slide-.142,y,.543),ez,.031,.011,blk,32,.002)
     block('Harness • release',(slide-.142,y,.551),(.054,.012,.008),red,.003)
-for x,z,w in [(-.12,1.264,.535),(.51,.787,.651),(.504,.367,.654),(.766,.801,.578)]:
-    rod('Safety cage • cross tube',(x,-w,z),(x,w,z),.02,matte)
 exec(source(src,"cyl('Spare • rubber'" if 'patina' in sys.argv else "block('Mirror • interior'","group('04"))
 block('Transmission tunnel',(-.071,0,.335),(.965,.173,.155),blk,.04)
 # Cabin lighting, pedals, dash and transmission are assembled independently.

@@ -314,7 +314,8 @@ async function start(){
  detail.onchange=()=>{if(detail.value)set(Number(detail.value));detail.selectedIndex=0}
  const nav=document.querySelector('nav')
  const closeUps=new Map([['#panel',15],['#console',16],['#mirror',12],['#left-mirror',10],['#right-mirror',11],
-   ['#housing',19],['#bracket',20],['#fender',17],['#windshield',18],['#bumper',21],['#quarter',22],['#handbrake',23]])
+   ['#housing',19],['#bracket',20],['#fender',17],['#windshield',18],['#bumper',21],['#quarter',22],['#handbrake',23],
+   ['#cage',24],['#cage-right',25]])
  let preset=closeUps.get(location.hash)??0,placing=false,exterior=true
  window.addEventListener('hashchange',()=>set(closeUps.get(location.hash)??0))
  function paint(){
@@ -368,8 +369,18 @@ async function start(){
     }
     mark()
  }
+ // Open the door only on entry. Resizing and orbiting keep the user's door position.
+ function revealCage(i){
+    if(i!==24&&i!==25)return
+    const door=parts.get(i===24?'Door_L':'Door_R')
+    door.open=true
+    door.t=1
+    door.button.setAttribute('aria-pressed','true')
+    updatePose()
+ }
  function set(i){
     setSpin(false)
+    revealCage(i)
     rotateCar(0)
     preset=i
     mark()
@@ -479,6 +490,7 @@ async function start(){
     }
     if(i>=10){
        const left=i===10,right=i===11,mirror=left||right||i===12
+       const cage=i===24||i===25
        let delta,span,dist
        if(mirror){
           car.updateMatrixWorld(true)
@@ -516,6 +528,12 @@ async function start(){
           delta=new T.Vector3(1.46,.427,-1.89)
           span=aspect<.7 ? 1.15:1.425
           dist=2.16
+       }else if(cage){
+          const side=i===24 ? 1:-1
+          ctl.target.set(-.32,.573,.565*side)
+          delta=new T.Vector3(.503,.356,1.328*side)
+          span=Math.max(1.205,1.005*aspect)
+          dist=Math.max(1.47,.615/aspect)
        }else if(i===18){
           ctl.target.set(-.239,1.215,0)
           delta=new T.Vector3(-.455,.124,.345)
@@ -541,7 +559,9 @@ async function start(){
        camera.near=.012
        camera.fov=T.MathUtils.clamp(T.MathUtils.radToDeg(2*Math.atan(.5*span/(aspect*dist))),26,94)
        camera.updateProjectionMatrix()
-       const lift=Math.min(.09,document.querySelector('nav').offsetHeight/innerHeight*.32)
+       // Keep the lowest sill mount above the controls on wide screens.
+       const lift=cage ? T.MathUtils.clamp((1-nav.getBoundingClientRect().top/innerHeight)*.54,0,.19)
+                       : Math.min(.09,nav.offsetHeight/innerHeight*.32)
        camera.setViewOffset(innerWidth,innerHeight,0,innerHeight*lift,innerWidth,innerHeight)
        camera.position.copy(ctl.target).addScaledVector(delta.normalize(),dist)
        ctl.update()
@@ -621,6 +641,7 @@ async function start(){
    schedule()
  })
  window.addEventListener('resize',fit)
+ revealCage(preset)
  mark()
  fit()
  spinButton.disabled=false
