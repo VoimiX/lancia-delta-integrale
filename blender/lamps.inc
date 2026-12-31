@@ -10,8 +10,8 @@ for m in [cover,edge,iris,ridges]:
     bs.inputs['Coat Roughness'].default_value=.042
     bs.inputs['IOR'].default_value=1.52
     bs.inputs['Specular IOR Level'].default_value=.96
-def lamp(n,x,y,z,r,aux=False):
-    p=V((-2.056,y,z))
+def lamp(x,y,z,r):
+    p=V((x,y,z))
     def C(k):return p-k*r*ex
     def pos(t,a,w):return C(w)+r*t*(ey*cos(a)+ez*sin(a))
     spin('Hollow surround',p,-ex,[(1.038*r,-.38*r),(1.059*r,-.197*r),(1.047*r,-.074*r),(1.014*r,-.016*r),(.956*r,.009*r),(.89*r,-.024*r),(.89*r,-.239*r)],trim,96)
@@ -19,7 +19,7 @@ def lamp(n,x,y,z,r,aux=False):
     ring('Lamp • bezel',C(.012),-ex,.941*r,.029*r,rim,96,12)
     ring('Lamp • rolled lip',C(.033),-ex,.924*r,.012*r,spec,96,10)
     ring('Lamp • inner ring',C(-.039),-ex,.87*r,.029*r,spec,96,12)
-    # The silver bowl stays clear of the black backing at x = -2.0345 m.
+    # The silver bowl sits behind the rolled edge of the aperture.
     def bowl(t):return -.233+.237*t*t
     rings=seq(.91,.093,14)
     spin('Reflector bowl',p,-ex,[(t*r,r*bowl(t)) for t in rings],spec,56,False)

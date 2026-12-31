@@ -35,8 +35,8 @@ export function makeHazards(vehicle,button,toVehicle){
     glow.add(lens)
   }
   for(const s of [-1,1]){
-    halo(-2.063,.423,s*.733,.38,.245,-Math.PI/2)
-    halo(-2.035,.423,s*.820,.22,.215,Math.atan2(-.707,s*.707))
+    halo(-2.038,.423,s*.733,.38,.245,-Math.PI/2)
+    halo(-2.010,.423,s*.820,.22,.215,Math.atan2(-.707,s*.707))
     halo(-.86,.706,s*.876,.126,.126,s>0?0:Math.PI)
     halo(1.838,.644,s*.674,.37,.22,Math.PI/2)
   }
@@ -46,7 +46,7 @@ export function makeHazards(vehicle,button,toVehicle){
       vec2 d=vec2((p.z-.738)/.073,(p.y-.423)/.050);
       float centre=exp(-dot(d,d)*3.1);
       float edge=1.-.40*abs(d.y);
-      float wrap=1.-.42*smoothstep(-2.05,-1.96,p.x);
+      float wrap=1.-.42*smoothstep(-2.025,-1.935,p.x);
       float stripe=740.*(p.z+p.x);
       float relief=.81+.19*cos(stripe)*(1.-smoothstep(1.3,4.,fwidth(stripe)));
       outgoingLight+=uFlasher*wrap*edge*relief*

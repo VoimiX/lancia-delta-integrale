@@ -58,14 +58,42 @@ for o in scene.objects:
 print('BLEND verified')
 
 from mathutils import Vector
+from mathutils.bvhtree import BVHTree
 scene.frame_set(1)
 bpy.context.view_layer.update()
 dg=bpy.context.evaluated_depsgraph_get()
 
+def surface(items):
+    points=[]
+    tris=[]
+    for ob in items:
+        if ob.type!='MESH':continue
+        base=len(points)
+        transform=ob.matrix_world.copy()
+        points.extend(transform@v.co for v in ob.data.vertices)
+        tris.extend(tuple(base+v for v in tri.vertices) for tri in ob.data.loop_triangles)
+    return BVHTree.FromPolygons(points,tris,all_triangles=True)
+
+def validate_bonnet():
+    moving=bpy.data.collections['Bonnet'].objects
+    # Ignore compression of the rubber seals when the hood closes.
+    obstacles=surface([ob for ob in objects if ob.name=='Bodywork • continuous front wings'
+                       or (ob.name.startswith('Nose and grille • ') and
+                           ob.active_material.name!='Weatherstripping')])
+    bracket=surface([moving['Bonnet • Gunmetal']])
+    hoop=surface([moving['Bonnet • Nickel']])
+    assert bracket.overlap(surface([moving['Bonnet • OZ • enamel']])), 'Detached striker bracket'
+    assert bracket.overlap(hoop), 'Detached latch hoop'
+    for frame in (1,2,4,8,12,16,19,33,61,72,77,78):
+        scene.frame_set(frame)
+        assert not surface(moving).overlap(obstacles),('Hood intersects the front panels',frame)
+    scene.frame_set(1)
+    print('Hood clears wings, cowl, lights and radiator carrier throughout sampled travel')
+validate_bonnet()
+
 # Check the actual cage triangles after joining and exporting. A disconnected
 # bar is a separate island even if Blender joined it into the same object.
 def validate_cage():
-    from mathutils.bvhtree import BVHTree
     from collections import defaultdict
     cage=[ob for ob in objects if ob.active_material.name.startswith('Cage • ')]
     tubes,=[ob for ob in cage if ob.active_material.name=='Cage • satin silver']
@@ -109,17 +137,6 @@ def validate_cage():
         pos=metal.ray_cast(Vector((-.114,s*.75,.67)),Vector((0,-s,0)),.20)[0]
         assert pos is None,('Old high door crossing',pos)
     print('Joined cage',len(pieces),'pieces, floor mounts and door bars verified')
-
-    def surface(items):
-        points=[]
-        tris=[]
-        for ob in items:
-            if ob.type!='MESH':continue
-            base=len(points)
-            transform=ob.matrix_world.copy()
-            points.extend(transform@v.co for v in ob.data.vertices)
-            tris.extend(tuple(base+v for v in tri.vertices) for tri in ob.data.loop_triangles)
-        return BVHTree.FromPolygons(points,tris,all_triangles=True)
 
     assembly=surface(cage)
     for frame in (1,2,4,8,12,16,19,33,78):
@@ -173,9 +190,32 @@ validate_spare_straps()
 
 def trace(y,z,slope=0):
     direction=Vector((1,slope,0)).normalized()
-    hit,pos,n,idx,obj,mat=scene.ray_cast(dg,Vector((-2.051,y,z))-direction*.19,direction,distance=.65)
+    hit,pos,n,idx,obj,mat=scene.ray_cast(dg,Vector((-1.969,y,z))-direction*.19,direction,distance=.65)
     assert hit,(y,z,slope)
     return pos.x,obj.data.materials[obj.data.polygons[idx].material_index].name
+
+# Check the actual outer surfaces in profile. Probe beside the axis of each
+# lens to avoid the pole of its spherical cap. X increases towards the rear.
+for side in (-1,1):
+    for y,step in [(.67375,.053),(.49725,.0555)]:
+        shelf,paint=trace(side*y,.492)
+        glass,lens=trace(side*y,.629)
+        edge,_=trace(side*y,.685)
+        mask,trim=trace(side*y,.722)
+        assert paint=='Enamel / nose' and lens=='Headlamps • convex crystal',(paint,lens)
+        assert trim=='ABS • satin' and glass+.007<edge<mask,(glass,edge,mask,trim)
+        assert abs(glass-shelf-step)<.0008,(side,y,glass,shelf)
+    # The upper support must stay behind the black panel at the
+    # rounded corner of the grille.
+    support,material=trace(side*.410,.741)
+    assert material=='ABS • satin' and abs(support-mask)<.0002,(side,support,material)
+    rim,_=trace(side*.35,.492)
+    chin,label=trace(side*.35,.184)
+    crest,_=trace(side*.010,.711)
+    assert label=='Graphics / lip' and .070<chin-rim<.077,(chin,rim,label)
+    assert rim<crest<glass,(rim,crest,glass)
+print('Both bumper shelves, four convex headlights, grille badge and lower rake verified')
+
 for slope in (0,-.3,.3):
     depths=[]
     for side in (-1,1):
@@ -199,17 +239,17 @@ for y,z in [(.09,.42),(-.09,.42),(.101,.299),(-.101,.299),(.51,.43),(-.51,.43),(
 for side in (-1,1):
     for i in range(9):
         x,mat=trace(side*(.431+.221*i/8),.424)
-        assert x> -2.046,(side,i,x,mat)
-    for y,z,material,depth in [(.568,.423,'Nickel',-2.0312),
-                                (.568,.444,'Aluminium',-2.0164),
-                                (.604,.423,'ABS • satin',-2.0412),
-                                (.651,.400,'Recess',-2.0414),
-                                (.651,.446,'Recess',-2.0414)]:
+        assert x> -2.021,(side,i,x,mat)
+    for y,z,material,depth in [(.568,.423,'Nickel',-2.0062),
+                                (.568,.444,'Aluminium',-1.9914),
+                                (.604,.423,'ABS • satin',-2.0162),
+                                (.651,.400,'Recess',-2.0164),
+                                (.651,.446,'Recess',-2.0164)]:
         x,mat=trace(side*y,z)
         assert mat==material and abs(x-depth)<.0008,(side,y,z,x,mat)
-    for start,stop,z,front,back in [(.435,.503,.412,-2.015,-1.991),
-                                    (.614,.641,.409,-2.032,-2.012),
-                                    (.590,.684,.252,-2.035,-2.016)]:
+    for start,stop,z,front,back in [(.435,.503,.412,-1.990,-1.966),
+                                    (.614,.641,.409,-2.007,-1.987),
+                                    (.590,.684,.252,-1.96982,-1.95082)]:
         hits=[trace(side*(start+i*(stop-start)/160),z)[0] for i in range(161)]
         assert min(hits)>front-.002 and abs(min(hits)-front)<.002,(side,start,min(hits))
         assert sum(x>back for x in hits)>65,(side,start,max(hits))
@@ -334,7 +374,6 @@ for k in ['L','R']:
 print('Three independent mirror faces, linked to the correct assemblies. Paint textures OK.')
 # Signed separation from the modeled sunstrip. An outside shoe used to
 # pierce the racing banner even though the main mirror was in the cabin.
-from mathutils.bvhtree import BVHTree
 sc=scene
 for ob in sc.objects:
     if ob.type=='MESH' and any(m and m.name=='Graphics / visor' for m in ob.data.materials):

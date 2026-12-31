@@ -1,3 +1,21 @@
+# One longitudinal profile for the bonnet, wings and sealing strips.
+# The shallow return becomes tangent to the body ahead of the wheel arch.
+def front_station(x):
+    t=clamp((-1.65-x)/.31)
+    return x+.076*t*t*(3-2*t)
+
+def fit_front_panel(ob):
+    world=ob.matrix_world
+    local=world.inverted()
+    for v in ob.data.vertices:
+        p=world@v.co
+        if p.x< -1.65:
+            p.x=front_station(p.x)
+            v.co=local@p
+    ob.data.update()
+
+lamp_centres=((.497,.076),(.674,.083))
+
 buv=lambda x,y:((.9-y)/1.8,(x+2.05)/1.35)
 track=[x for x in hx if x<=-.835]
 ys=seq(-.588,.588,112)

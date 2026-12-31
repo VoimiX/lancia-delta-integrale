@@ -75,7 +75,12 @@ def wrap(o,keys):
         f.material_index=mats[i]
         for j in f.loop_indices:
             x,y,z=o.matrix_world@me.vertices[me.loops[j].vertex_index].co
-            if key=='nose':x=y+math.copysign(max(0,x+2.044),y)
+            if key=='nose':
+                if c.z>.50599:
+                    # Planar mapping on the new shelf avoids collapsing the
+                    # entire top cap into a single texture scanline.
+                    x,z=y,.506-.35*(x+2.02)
+                else:x=y+math.copysign(max(0,x+2.024-apron(z)),y)
             if key=='tail':x=y+math.copysign(max(0,1.864-x),y)
             layer.data[j].uv=((x-l)/(r-l),(z-b)/(t-b))
     me.update()

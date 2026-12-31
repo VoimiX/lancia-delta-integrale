@@ -91,15 +91,15 @@ def front_wing(sign):
     # Inturned flange and black shadow line under the opening panel.
     def header(i,h):
         y,z=lip[i]-normals[i]*.008
-        return (-2.038+h,sign*y,z)
+        return (front_station(-2.038+h),sign*y,z)
     grid('Wing • hem return',range(n),[0,.012],header,trim,smooth=False)
     grid('Wing • closing flange',range(len(stations)),[0,1],
-         lambda j,v:(stations[j][0],sign*seam,stations[j][1]-.00032-v*(.045 if j>top else .001)),
+         lambda j,v:(front_station(stations[j][0]),sign*seam,stations[j][1]-.00032-v*(.045 if j>top else .001)),
          trim,-sign*ey,smooth=False)
     grid('Wing • recessed joint',range(len(stations)),[.588,seam],
-         lambda j,y:(stations[j][0]+max(0,(top-j)/top)*.003,sign*y,stations[j][1]-.0072),trim,ez)
+         lambda j,y:(front_station(stations[j][0]+max(0,(top-j)/top)*.003),sign*y,stations[j][1]-.0072),trim,ez)
     grid('Wing • lower return',range(len(stations)),[0,1],
-         lambda j,v:(stations[j][0],mix(surface(j,n-1)[1],sign*.748,v),.51),trim,-ez)
+         lambda j,v:(front_station(stations[j][0]),mix(surface(j,n-1)[1],sign*.748,v),.51),trim,-ez)
     # A thin rubber seat follows the actual wing return rather than an
     # independent bumper radius, even along the flared section.
     run=[(-2.0335,y) for y in [0,.38,.72,.765,.781]]
@@ -117,7 +117,7 @@ def front_wing(sign):
         a=V(run[max(0,j-1)])
         b=V(run[min(len(run)-1,j+1)])
         tangent=(b-a).normalized()
-        return (x-tangent.y*offset,sign*(y+tangent.x*offset),z)
+        return (front_station(x-tangent.y*offset),sign*(y+tangent.x*offset),z)
     grid('Front • bumper seal',range(len(run)),range(len(cross)),seat,gap,(-1,sign,0))
     # The outer edge of the mask echoes the wing instead of projecting
     # through its corners. Build a single-piece, rounded pressed frame.
@@ -139,7 +139,15 @@ def front_wing(sign):
         mod.harden_normals=True
         with bpy.context.temp_override(active_object=obj,object=obj):
             bpy.ops.object.modifier_apply(modifier=mod.name)
-    mask('Lamp • recessed gasket',.0067,-2.027,-2.006,trim,.0011)
-    mask('Headlight trim',.0115,-2.0345,-1.993,blk,.0023)
+        # Cut after rounding the perimeter. The rubber rings cover
+        # the bore edges, so a second set of fillets here is redundant.
+        # Let the reflector bowl widen behind the fascia into the gasket.
+        for centre,r in lamp_centres:
+            radius=r*(1.033 if mat==trim else .992)
+            tool=cyl('Lamp aperture',(-1.94,sign*centre,.629),ex,radius,.112,trim,96)
+            cut_opening(obj,tool)
+            bpy.data.objects.remove(tool,do_unlink=True)
+    mask('Lamp • recessed gasket',.0067,-1.950,-1.930,trim,.0011)
+    mask('Headlight trim',.0115,-1.9585,-1.950,blk,.0016)
 
 for s in sides:front_wing(s)

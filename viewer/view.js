@@ -98,7 +98,7 @@ async function start(){
     mat.onBeforeCompile=shader=>{
       shader.fragmentShader=shader.fragmentShader.replace('#include <common>',`#include <common>
          float lightPanel(vec3 p,vec3 r,vec3 center,vec2 size,float blur){
-           vec3 aim=normalize(center-vec3(-2.04,.63,0.));
+           vec3 aim=normalize(center-vec3(-1.98,.63,0.));
            float incidence=dot(aim,r);
            if(incidence<.08)return 0.;
            vec3 u=normalize(cross(aim,vec3(0.,1.,0.)));
@@ -167,10 +167,10 @@ async function start(){
           shader.uniforms.uToVehicle=toVehicle
           shader.fragmentShader='uniform mat4 uToVehicle;\n'+shader.fragmentShader
           const attenuation={
-            fin:'float faceX=pInlet.y>.5 ? -1.945 : (pInlet.y>.35 ? -1.971 : -1.968); outgoingLight*=mix(.255,.023,smoothstep(.0002,.006,pInlet.x-faceX));',
+            fin:'float faceX=pInlet.y>.5 ? -1.920 : (pInlet.y>.35 ? -1.954 : -1.977+.41*(.35-pInlet.y)); outgoingLight*=mix(.255,.023,smoothstep(.0002,.006,pInlet.x-faceX));',
             tube:'outgoingLight*=.45;',
-            duct:'outgoingLight*=mix(.68,.042,smoothstep(-2.056,-1.965,pInlet.x));',
-            back:'if(pInlet.x> -1.934 && pInlet.x< -1.825 && abs(pInlet.z)<.43 && pInlet.y<.729 && pInlet.y>.51)outgoingLight*=.017;'
+            duct:'outgoingLight*=mix(.68,.042,smoothstep(-2.031,-1.94,pInlet.x-.41*max(0.,.35-pInlet.y)));',
+            back:'if(pInlet.x> -1.90 && pInlet.x< -1.825 && abs(pInlet.z)<.43 && pInlet.y<.729 && pInlet.y>.51)outgoingLight*=.017;'
           }[id]
           shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
             vec3 pInlet=(uToVehicle*vec4(cameraPosition-transpose(mat3(viewMatrix))*vViewPosition,1.)).xyz;
@@ -514,12 +514,12 @@ async function start(){
           span=.385
           dist=.45
        }else if(i===17){
-          ctl.target.set(-2.01,.724,.69)
+          ctl.target.set(-1.934,.724,.69)
           delta=new T.Vector3(-.485,.321,.601)
           span=.47
           dist=.833
        }else if(i===21){
-          ctl.target.set(-2.038,.407,.575)
+          ctl.target.set(-2.013,.407,.575)
           delta=new T.Vector3(-.905,.132,.359)
           span=.56
           dist=.968
@@ -584,7 +584,7 @@ async function start(){
     }
     if(i>=4){
        const grille=i===5
-       ctl.target.set(-2.04,grille ? .593 : .618,grille ? .04 : .548)
+       ctl.target.set(grille ? -1.969 : -1.956,grille ? .593 : .618,grille ? .04 : .548)
        ctl.minDistance=.53
        ctl.maxDistance=7
        ctl.minAzimuthAngle=-Math.PI+.09

@@ -449,7 +449,8 @@ for s in sides:
     cyl('Fluid reservoir',(-.959,s*.354,.705),ez,.058,.129,al,36,.009)
     cyl('Filler',(-.959,s*.354,.784),ez,.038,.033,blk,32,.008)
     rod('Breather',(-.96,s*.354,.74),(-.934,s*.257,.706),.012,rubber)
-block('Slam panel',(-1.875,0,.706),(.084,1.148,.067),matte,.016)
+# Leave room for the rows of fins under the upper crossmember.
+block('Slam panel',(-1.861,0,.706),(.056,1.148,.067),matte,.012)
 for y in seq(-.488,.488,10):cyl('Crossmember rivets',(-1.868,y,.741),ez,.007,.008,steel,6)
 block('Radiator',(-1.794,0,.572),(.069,.837,.25),steel,.008)
 for y in seq(-.394,.394,35):block('Cooling fins',(-1.79,y,.687),(.071,.004,.03),al,.001)

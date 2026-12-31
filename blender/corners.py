@@ -25,22 +25,15 @@ exec(source(src,'def hoodZ',"def bonnet("))
 for var in ('white','matte','al','trim','gap','chrome','steel','blk','red','blue','deep','amber','gold','light','rib','lens'):
     globals()[var]=bpy.data.materials[src.split('\n'+var+"=material('")[1].split("'")[0]]
 tex={m.name.split(' / ')[-1]:m for m in bpy.data.materials if m.name.startswith('Graphics / ')}
-nose_src=source(src,"group('04","def lamp(")
-prefix=nose_src[:nose_src.index("block('Headlight backplate'")]
-prefix='\n'.join(l for l in prefix.splitlines() if not l.startswith(("block('Front • bumper'","block('Front • rub strip'")))
-prefix=prefix.replace("block('Front • valance'","valance=block('Front • valance'")
-suffix=nose_src[nose_src.index("for j in range(-22,23)"):]
-suffix='\n'.join(l for l in suffix.splitlines() if not l.startswith("block('Intercooler • intake'"))
-exec(prefix)
+group(nose)
+exec((P/'hem.inc').read_text(encoding='utf-8-sig'))
 exec((P/'bumper.inc').read_text(encoding='utf-8-sig'))
 exec((P/'corners.inc').read_text(encoding='utf-8-sig'))
-exec(suffix)
 exec((P/'lamps.inc').read_text(encoding='utf-8-sig'))
 for s in sides:
-    for y,r in [(.497,.076),(.674,.083)]:
-        lamp('Main',-2.041,s*y,.629,r)
+    for y,r in lamp_centres:
+        lamp(-1.956,s*y,.629,r)
     front_indicator(s)
-exec(source(src,"rod('Towing hook • base'", "group('05"))
 collection=bpy.data.collections[nose]
 exec(source(src,'    groups={}\n    for o in collection.objects:', 'sc.frame_start=1').replace('    groups={}', 'if True:\n    groups={}'))
 sc.frame_set(1)
@@ -86,8 +79,8 @@ crystal(cover,1.67,.042,.977)
 crystal(ridges,1.79,.084,.886)
 exec(source(src,'def aim(','def soft('))
 exec(source(src,'def camera(','cameras={'))
-macro=camera('06  •  Headlamp detail',(-3.085,-1.118,.833),(-2.04,-.552,.625),78)
-camera('07  •  Open grille',(-3.23,-.682,.81),(-2.04,-.048,.584),51)
+macro=camera('06  •  Headlamp detail',(-3.015,-1.118,.833),(-1.97,-.552,.625),78)
+camera('07  •  Open grille',(-3.16,-.682,.81),(-1.97,-.048,.584),51)
 cams={k:next(o for o in sc.objects if o.type=='CAMERA' and o.name.startswith(i)) for k,i in [('front','01'),('rear','02'),('opened','05'),('lamps','06'),('grille','07')]}
 if (P/'cameras.inc').exists():exec((P/'cameras.inc').read_text(encoding='utf-8-sig'))
 if 'patina' in sys.argv:

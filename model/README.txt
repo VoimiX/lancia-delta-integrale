@@ -75,7 +75,7 @@ example, open Delta-Integrale-Martini.html#cage to see the driver's side.
 Model files
 ===========
 
-The car contains 684,345 faces in Blender and 1,340,036 triangles in
+The car contains 682,279 faces in Blender and 1,337,304 triangles in
 the GLB and browser viewer. These counts exclude the studio.
 
 The browser draws the car in real time with Three.js and WebGL 2. Vertex
@@ -143,7 +143,9 @@ Bodywork and bumpers
 --------------------
 
 The side photographs of No. 4 on asphalt and snow show the car without
-long red mud flaps. This model follows that configuration.
+long red mud flaps. The upper bumper projects beyond the headlight glass,
+and the lower valance slopes back towards the wheels. The 53 mm projection
+in this model is an estimate based on the photographs.
 https://www.girardoarchive.com/item/en/1/767994/Rally%20Montecarlo%20Monte%20Carlo%20%28MC%29%2023-28%2001%201992
 https://www.girardoarchive.com/item/en/1/767990/Rally%20Montecarlo%20Monte%20Carlo%20%28MC%29%2023-28%2001%201992
 

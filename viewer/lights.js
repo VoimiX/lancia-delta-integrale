@@ -25,19 +25,20 @@ export function makeLights(vehicle,button,toVehicle){
   for(const z of [-.674,-.497,.497,.674]){
     // The thin veil sits in front of the glass, depth tested against the
     // rest of the car. It fades as the observer moves off the beam axis.
+    const frontX=Math.abs(z)>.6 ? -1.9825 : -1.98
     const halo=spill(`
       uniform mat4 uToVehicle;
       varying vec2 coord;
       void main(){
         vec3 eye=(uToVehicle*vec4(cameraPosition,1.)).xyz;
-        float incidence=normalize(eye-vec3(-2.082,.629,${z})).x;
+        float incidence=normalize(eye-vec3(${frontX},.629,${z})).x;
         float gain=smoothstep(.04,.93,-incidence);
         float r=length(coord);
         float a=.28*exp(-r*r*30.)+.15*exp(-r*r*96.);
         gl_FragColor=vec4(mix(vec3(1.,.805,.512),vec3(1.,.994,.945),exp(-r*r*63.)),gain*a*(1.-smoothstep(.38,.5,r)));
       }`)
     halo.rotation.y=-Math.PI*.5
-    halo.position.set(-2.084,.629,z)
+    halo.position.set(frontX-.002,.629,z)
     const w=Math.abs(z)>.6?.53:.48
     halo.scale.set(w,w,1)
     halo.renderOrder=8

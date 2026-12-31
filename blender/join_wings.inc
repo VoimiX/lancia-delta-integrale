@@ -28,3 +28,8 @@ def weld_front():
     bm.free()
     body.data.update()
 weld_front()
+# Adjust the painted panels only after welding, preserving their common seam.
+for ob in bpy.data.collections[body].objects:
+    if ob.type=='MESH' and ob.name.startswith(('Bodywork • continuous front wings',
+            'Bodywork • Weatherstripping','Bodywork • Bianco','Fender return','Bonnet seal')):
+        fit_front_panel(ob)

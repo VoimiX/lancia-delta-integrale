@@ -4,7 +4,7 @@
 
 [![Open the interactive 3D viewer showing Martini Racing’s Lancia Delta No. 4 and its controls](previews/hero_2.png)](https://voimix.github.io/lancia-delta-integrale/)
 
-**Polygon count** · **684,345 faces** in Blender and **1,340,036 triangles** in the GLB and browser viewer, excluding the studio.
+**Polygon count** · **682,279 faces** in Blender and **1,337,304 triangles** in the GLB and browser viewer, excluding the studio.
 
 **All improvements are welcome!** Feel free to suggest changes or submit a pull request.
 
@@ -57,7 +57,7 @@ The cockpit layout draws on [Monte-Carlo on-board footage](https://www.dailymoti
 | [![Wire screen and round fitting beside the amber indicator](previews/bumper.png)](https://voimix.github.io/lancia-delta-integrale/#bumper) | [![Rear quarter crease and the joint above the white bumper](previews/rearQuarter.png)](https://voimix.github.io/lancia-delta-integrale/#quarter) |
 | The [stage photo](https://www.girardoarchive.com/item/en/1/767993/Rally%20Montecarlo%20Monte%20Carlo%20%28MC%29%2023-28%2001%201992) and [podium photo](https://www.girardoarchive.com/item/en/1/767989/Rally%20Montecarlo%20Monte%20Carlo%20%28MC%29%2023-28%2001%201992) show the inserts on No. 4. A [close-up of another Group A Delta](https://www.lmpcars.com/image/img_0477.jpg) helped with the mesh and the circular fitting. The depth, fasteners and wire spacing are estimates. | The [rear view of No. 4](https://www.girardoarchive.com/item/en/1/767991/Rally%20Montecarlo%20Monte%20Carlo%20%28MC%29%2023-28%2001%201992) shows how the crease runs into the taillight and where the stripes end. A [second car photographed from the side](https://images.collectingcars.com/019963/DSC09091.jpg?w=1920&q=75) helped with the shape of the wheel arch and the bumper joint. The panel profiles are approximate. |
 
-The [side view on asphalt](https://www.girardoarchive.com/item/en/1/767994/Rally%20Montecarlo%20Monte%20Carlo%20%28MC%29%2023-28%2001%201992) and [snow stage](https://www.girardoarchive.com/item/en/1/767990/Rally%20Montecarlo%20Monte%20Carlo%20%28MC%29%2023-28%2001%201992) show No. 4 without long red mud flaps. The silhouette here follows those photographs.
+The [side view on asphalt](https://www.girardoarchive.com/item/en/1/767994/Rally%20Montecarlo%20Monte%20Carlo%20%28MC%29%2023-28%2001%201992) and [snow stage](https://www.girardoarchive.com/item/en/1/767990/Rally%20Montecarlo%20Monte%20Carlo%20%28MC%29%2023-28%2001%201992) show No. 4 without long red mud flaps. They also show a ledge below the headlights and a lower valance that slopes back toward the wheels. In the model the bumper projects 53 mm beyond the outer headlight glass. This distance is an estimate based on the photographs.
 
 | [Driver’s side](https://voimix.github.io/lancia-delta-integrale/#cage) | [Co-driver’s side](https://voimix.github.io/lancia-delta-integrale/#cage-right) |
 | --- | --- |
@@ -117,7 +117,7 @@ python -m playwright install chromium
 python tests/check_viewer.py
 ```
 
-Pass `--rebuilt` to either test script to check `build/` instead of `model/`. The geometry test checks the embedded GLB, packed texture contents, panel motion, mirror clearance, sightlines through the grille and bumper screens, rear panel profiles, bumper seams, wheel openings and both levers on the transmission tunnel. It also checks that the cage forms one connected assembly, that its feet meet the floor and that both doors clear the tubes throughout the sampled motion. The browser test covers a desktop window and an emulated touch viewport, including both direct links to the roll cage. Pass `--url http://127.0.0.1:8000/` to `tests/check_viewer.py` to test the hosted build instead. Set `CHROMIUM_PATH` to select an existing Chromium executable.
+Pass `--rebuilt` to either test script to check `build/` instead of `model/`. The geometry test checks the embedded GLB, packed texture contents, panel motion, hood and mirror clearance, headlight and bumper profiles, sightlines through the grille and bumper screens, rear panel profiles, bumper seams, wheel openings and both levers on the transmission tunnel. It also checks that the cage forms one connected assembly, that its feet meet the floor and that both doors clear the tubes throughout the sampled motion. The browser test covers a desktop window and an emulated touch viewport, including both direct links to the roll cage. Pass `--url http://127.0.0.1:8000/` to `tests/check_viewer.py` to test the hosted build instead. Set `CHROMIUM_PATH` to select an existing Chromium executable.
 
 To render an inspection set from a rebuilt scene, run `python blender/study.py rebuilt full hero bumper rearQuarter cage cageR cageFoot handbrake mounted mirrorProfile cornerL driver panel door console`. Images are written to `build/previews/`.
 

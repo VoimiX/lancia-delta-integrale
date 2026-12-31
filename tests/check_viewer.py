@@ -160,6 +160,7 @@ def check(browser, phone):
     state()
     assert hazards.get_attribute('title') == 'Turn on the hazard lights'
     control('Grille')
+    snapshot('grille')
     control('Headlights')
     snapshot('lamps')
     hit(*((320, 551) if phone else (789, 538)))
@@ -169,6 +170,12 @@ def check(browser, phone):
     control('Hazards')
     state()
     hit(*((275, 421) if phone else (683, 255)))
+    state('Lights')
+    snapshot('lights-on')
+    # The inner main beam lens controls the same lighting circuit.
+    hit(*((158, 412) if phone else (482, 243)))
+    state()
+    hit(*((158, 412) if phone else (482, 243)))
     state('Lights')
     assert page.locator('#Lights').get_attribute('title') == 'Turn off the headlights'
     control('Hazards')
