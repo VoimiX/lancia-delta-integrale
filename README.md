@@ -14,40 +14,6 @@ This model recreates the **[Lancia Delta HF Integrale 16V Evoluzione](https://ww
 
 The 3D geometry was built from scratch in Blender. The [first Python script](blender/delta_motion.py) starts with an empty scene and builds the base car. The [second script](blender/corners.py) refines the body panels, lights, mirrors and cockpit. [Four-view drawings of the Evoluzione](https://getoutlines.com/blueprints/car/lancia/lancia-delta-hf-integrale-evoluzione.gif) provided a guide to the body proportions. Where photographs of No. 4 leave details hidden, the model draws on other Group A cars and production Delta parts.
 
-## Explore the car
-
-Click the preview above to open the car in a WebGL 2 browser. Drag to rotate and use the scroll wheel or pinch to zoom. Jump to the [front bumper](https://voimix.github.io/lancia-delta-integrale/#bumper), [rear quarter](https://voimix.github.io/lancia-delta-integrale/#quarter), [handbrake and shifter](https://voimix.github.io/lancia-delta-integrale/#handbrake) or [cockpit mirror](https://voimix.github.io/lancia-delta-integrale/#mirror).
-
-For offline use, save `model/Delta-Integrale-Martini.html` and open it locally. This single file includes the car, textures and viewer. If your browser displays the HTML source, save it with the `.html` extension.
-
-| Control | What to try |
-| --- | --- |
-| **Start** and **Stop** | Turn the car slowly through a full revolution in 36 seconds. Drag to stop. |
-| **Left door**, **Hood**, **Right door** | Click a panel on the car or use its button. Each hinge moves independently. |
-| **Headlights** and **Lights** | Select the close-up, then click any of the four lenses to toggle the headlights. |
-| **Hazards** | Click an amber indicator or the hazard switch in **Details → Center console**. Look for the double triangle on the fourth key from the left in the upper row. |
-| **Grille** | Move sideways to see the radiator behind the individual blades. |
-| **Details → Left mirror** or **Right mirror** | Open the door while watching the reflection. Close views use live reflections. Distant views use the studio environment. |
-| **Details → Mirror housing**, **Mirror bracket** and **Windshield** | Inspect the exterior fairing and both sides of the rearview mirror mounting. |
-| **Details → Front fender** | Follow the seam from the hood around the headlight surround, then raise the hood. |
-| **Details → Bumper inlets** | Look through the wire screen beside the indicator. Click the amber lens to start the hazards. |
-| **Details → Rear quarter** | Follow the crease above the rear wheel to the taillight. Click its amber lens to stop the hazards. |
-
-For a direct link to a detail, append `#housing`, `#left-mirror`, `#right-mirror`, `#mirror`, `#bracket`, `#windshield`, `#fender`, `#bumper`, `#quarter`, `#cage`, `#cage-right`, `#handbrake`, `#panel` or `#console` to the online or local viewer URL.
-
-## Files
-
-| Path | Contents |
-| --- | --- |
-| [model/Delta-Integrale-Martini.blend](model/Delta-Integrale-Martini.blend) | Editable Blender scene with packed artwork, studio lights, 13 cameras and an animated service pose. |
-| [model/Delta-Integrale-Martini.glb](model/Delta-Integrale-Martini.glb) | glTF 2.0 car with embedded textures and separate `Door_L`, `Door_R` and `Bonnet` clips. |
-| [blender](blender) | Mesh, material and animation generators, editable livery scripts, base textures and finished paint maps. |
-| [viewer](viewer) | Three.js viewer, controls, live mirror reflections, lighting and build scripts for the website and offline file. |
-| [previews](previews) | [Original viewer screenshot](previews/hero_2.png), [front close-up](previews/frontDetail.png) and Blender Cycles renders of the [exterior](previews/hero.png) and [cockpit](previews/door.png). |
-| [model/README.txt](model/README.txt) | Offline controls, reference photographs and notes on the accuracy of the reconstruction. |
-
-In Blender the panels are closed at frame 1, open from frames 19 through 60 and closed again at frame 78. The HTML viewer adds mouse and touch controls, lights, flashing indicators and real-time reflections. The gear lever, handbrake and pedals are static.
-
 ## Reference notes
 
 The cockpit layout draws on [Monte-Carlo on-board footage](https://www.dailymotion.com/video/xbjbdg) at 00:32–00:44 and a [second Group A car](https://www.lmpcars.com/2010/04/24/lancia-delta-integrale-gra/). The engine bay, instrument readings and sponsor placements include approximations. The [crossed red straps over the spare wheel](previews/spareStraps.png), paint chips, scuffs and small dents are artistic details.
@@ -83,6 +49,40 @@ The [driver’s side](https://www.lmpcars.com/image/img_0516.jpg) and [seat-leve
 | The [side view](https://www.girardoarchive.com/item/en/1/767994/Rally%20Montecarlo%20Monte%20Carlo%20%28MC%29%2023-28%2001%201992) and [front view](https://www.girardoarchive.com/item/en/1/767993/Rally%20Montecarlo%20Monte%20Carlo%20%28MC%29%2023-28%2001%201992) of No. 4 establish a close fit to the window corner. The [folds in the housing](https://www.lmpcars.com/image/img_0506.jpg) and [glass outline](https://www.lmpcars.com/image/img_0537.jpg) follow a different Group A Delta. The two fasteners follow a [reproduction part](https://www.scara73.com/shop/lancia/delta/exterior-styling/delta-specchietti-gr-a/). | The pressed bracket, spring stay and rubber pad are based on the [parts illustration](https://www.agearicambi.it/agea_foto/foto/176299180.jpg) and [Delta 831 mirror 176299180](https://www.agearicambi.it/dettart.jsp?idart=1045). The housing also draws on a [Group A cockpit photograph](https://www.lmpcars.com/image/img_0515.jpg). |
 
 The mirror dimensions, angles, finish and fastening details are estimates. No dimensioned drawing of the mirrors on No. 4 was available. The hazard switch combines a period road-car key with a rally switch panel. Its exact position on No. 4 is unconfirmed.
+
+## Explore the car
+
+Click the preview above to open the car in a WebGL 2 browser. Drag to rotate and use the scroll wheel or pinch to zoom. Jump to the [front bumper](https://voimix.github.io/lancia-delta-integrale/#bumper), [rear quarter](https://voimix.github.io/lancia-delta-integrale/#quarter), [handbrake and shifter](https://voimix.github.io/lancia-delta-integrale/#handbrake) or [cockpit mirror](https://voimix.github.io/lancia-delta-integrale/#mirror).
+
+For offline use, save `model/Delta-Integrale-Martini.html` and open it locally. This single file includes the car, textures and viewer. If your browser displays the HTML source, save it with the `.html` extension.
+
+| Control | What to try |
+| --- | --- |
+| **Start** and **Stop** | Turn the car slowly through a full revolution in 36 seconds. Drag to stop. |
+| **Left door**, **Hood**, **Right door** | Click a panel on the car or use its button. Each hinge moves independently. |
+| **Headlights** and **Lights** | Select the close-up, then click any of the four lenses to toggle the headlights. |
+| **Hazards** | Click an amber indicator or the hazard switch in **Details → Center console**. Look for the double triangle on the fourth key from the left in the upper row. |
+| **Grille** | Move sideways to see the radiator behind the individual blades. |
+| **Details → Left mirror** or **Right mirror** | Open the door while watching the reflection. Close views use live reflections. Distant views use the studio environment. |
+| **Details → Mirror housing**, **Mirror bracket** and **Windshield** | Inspect the exterior fairing and both sides of the rearview mirror mounting. |
+| **Details → Front fender** | Follow the seam from the hood around the headlight surround, then raise the hood. |
+| **Details → Bumper inlets** | Look through the wire screen beside the indicator. Click the amber lens to start the hazards. |
+| **Details → Rear quarter** | Follow the crease above the rear wheel to the taillight. Click its amber lens to stop the hazards. |
+
+For a direct link to a detail, append `#housing`, `#left-mirror`, `#right-mirror`, `#mirror`, `#bracket`, `#windshield`, `#fender`, `#bumper`, `#quarter`, `#cage`, `#cage-right`, `#handbrake`, `#panel` or `#console` to the online or local viewer URL.
+
+## Files
+
+| Path | Contents |
+| --- | --- |
+| [model/Delta-Integrale-Martini.blend](model/Delta-Integrale-Martini.blend) | Editable Blender scene with packed artwork, studio lights, 13 cameras and an animated service pose. |
+| [model/Delta-Integrale-Martini.glb](model/Delta-Integrale-Martini.glb) | glTF 2.0 car with embedded textures and separate `Door_L`, `Door_R` and `Bonnet` clips. |
+| [blender](blender) | Mesh, material and animation generators, editable livery scripts, base textures and finished paint maps. |
+| [viewer](viewer) | Three.js viewer, controls, live mirror reflections, lighting and build scripts for the website and offline file. |
+| [previews](previews) | [Original viewer screenshot](previews/hero_2.png), [front close-up](previews/frontDetail.png) and Blender Cycles renders of the [exterior](previews/hero.png) and [cockpit](previews/door.png). |
+| [model/README.txt](model/README.txt) | Offline controls, reference photographs and notes on the accuracy of the reconstruction. |
+
+In Blender the panels are closed at frame 1, open from frames 19 through 60 and closed again at frame 78. The HTML viewer adds mouse and touch controls, lights, flashing indicators and real-time reflections. The gear lever, handbrake and pedals are static.
 
 ## Rebuild
 
