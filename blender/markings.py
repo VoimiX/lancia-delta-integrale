@@ -43,8 +43,6 @@ zone('belt',5,1684,1000,218,blue)
 text(505,1805,'Sabelt',183,'#f8c335','arialbi')
 zone('intercom',1030,1802,1004,224,'#10151d')
 text(1532,1917,'SPARCO   /   INTERCOM',74,fog,'arialbi')
-zone('fire',5,1920,1000,121,fog)
-text(505,1983,'FIRE   •   SISTEMA ANTINCENDIO',48,'#bb1713')
 # Artwork for the period bar display and the co-driver electronics.
 zone('marelli',1,1,1021,509,'#080b0f')
 dull='#735937';orange='#e68d37'; cream='#e8dfb5'

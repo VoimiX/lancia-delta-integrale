@@ -299,6 +299,18 @@ for y,front in [(-.344,-.209),(.344,-.179)]:
     print('Seat nose',y,pos,obj.name)
     assert abs(pos.x-front)<.001 and 'Cockpit' in obj.name
     assert pos.x-(-.458)>.245
+# Both boots must have a clear path between the bucket seat and the
+# sloping footrest. Probe at the former tray, bottle and clamp locations
+# as well as across the floor so merged geometry cannot evade the check.
+for x in (-.53,-.42,-.36,-.307,-.255,-.205):
+    for y in (.16,.2,.245,.31,.367,.42,.489,.54):
+        hit,pos,_,_,obj,_=scene.ray_cast(dg,Vector((x,y,.515)),Vector((0,0,-1)),distance=.24)
+        assert hit and abs(pos.z-.295)<.001,('Co-driver floor obstructed',x,y,pos,obj)
+for y in (.245,.44):
+    hit,pos,_,_,obj,_=scene.ray_cast(dg,Vector((-.515,y,.4)),Vector((-1,0,0)),distance=.12)
+    assert hit and -.615<pos.x<-.598 and 'Pedal box' in obj.name,('Missing footrest',y,pos,obj)
+print('Co-driver footwell clear from the seat to the footrest')
+
 # The low handbrake angles up towards the nose. Probe with the seats in
 # place to catch a blocked sightline as well as a displaced grip or pivot.
 def tunnel_hit(eye,target):

@@ -6,7 +6,6 @@ for ob in list(old.objects):bpy.data.objects.remove(ob,do_unlink=True)
 bpy.data.collections.remove(old)
 for var in ['seat','belt','rubber']:
     globals()[var]=bpy.data.materials[src.split('\n'+var+"=material('")[1].split("'")[0]]
-scarlet=bpy.data.materials.get('Rear • prisms') or red
 alloy=bpy.data.materials['Cast alloy']
 brushed=material('Cockpit • satin stainless','c5c6c3',.34,.73)
 grip=material('Cockpit • suede','20232a',.91)

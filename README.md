@@ -4,7 +4,7 @@
 
 [![Open the interactive 3D viewer showing Martini Racing’s Lancia Delta No. 4 and its controls](previews/hero_2.png)](https://voimix.github.io/lancia-delta-integrale/)
 
-**Polygon count** · **682,279 faces** in Blender and **1,337,304 triangles** in the GLB and browser viewer, excluding the studio.
+**Polygon count** · **681,828 faces** in Blender and **1,336,162 triangles** in the GLB and browser viewer, excluding the studio.
 
 **All improvements are welcome!** Feel free to suggest changes or submit a pull request.
 
@@ -43,7 +43,7 @@ For a direct link to a detail, append `#housing`, `#left-mirror`, `#right-mirror
 | [model/Delta-Integrale-Martini.glb](model/Delta-Integrale-Martini.glb) | glTF 2.0 car with embedded textures and separate `Door_L`, `Door_R` and `Bonnet` clips. |
 | [blender](blender) | Mesh, material and animation generators, editable livery scripts, base textures and finished paint maps. |
 | [viewer](viewer) | Three.js viewer, controls, live mirror reflections, lighting and build scripts for the website and offline file. |
-| [previews](previews) | [Original viewer screenshot](previews/hero_2.png) and Blender Cycles renders of the [exterior](previews/hero.png) and [cockpit](previews/door.png). |
+| [previews](previews) | [Original viewer screenshot](previews/hero_2.png), [front close-up](previews/frontDetail.png) and Blender Cycles renders of the [exterior](previews/hero.png) and [cockpit](previews/door.png). |
 | [model/README.txt](model/README.txt) | Offline controls, reference photographs and notes on the accuracy of the reconstruction. |
 
 In Blender the panels are closed at frame 1, open from frames 19 through 60 and closed again at frame 78. The HTML viewer adds mouse and touch controls, lights, flashing indicators and real-time reflections. The gear lever, handbrake and pedals are static.
@@ -51,6 +51,8 @@ In Blender the panels are closed at frame 1, open from frames 19 through 60 and 
 ## Reference notes
 
 The cockpit layout draws on [Monte-Carlo on-board footage](https://www.dailymotion.com/video/xbjbdg) at 00:32–00:44 and a [second Group A car](https://www.lmpcars.com/2010/04/24/lancia-delta-integrale-gra/). The engine bay, instrument readings and sponsor placements include approximations. The [crossed red straps over the spare wheel](previews/spareStraps.png), paint chips, scuffs and small dents are artistic details.
+
+[![Front three-quarter view of the Delta in WebGL, showing the four headlights, split grille and bumper inlets](previews/frontDetail.png)](previews/frontDetail.png)
 
 | [Front bumper inlets](https://voimix.github.io/lancia-delta-integrale/#bumper) | [Rear quarter](https://voimix.github.io/lancia-delta-integrale/#quarter) |
 | --- | --- |
@@ -66,6 +68,8 @@ The [side view on asphalt](https://www.girardoarchive.com/item/en/1/767994/Rally
 Choose either picture to open that door in the viewer. The horizontal bar joins the front leg to the main hoop. Two diagonals meet at the sill. [See the front mounting foot up close](previews/cageFoot.png).
 
 The [FIA record for A-5448](https://historicdb.fia.com/node/62058) lists three roll cage options for January 1992. The model follows [Abarth’s 07/07 VO drawings, PDF pages 131–133](https://historicdb.fia.com/sites/default/files/car_attachment/1731518401/homologation_form_number_5448_group_a.pdf#page=131). The door bars also appear in [photographs of Auriol’s Rally Argentina car](https://www.lmpcars.com/image/img_0516.jpg). The exact option on the Monte-Carlo winner remains unconfirmed. The positions of the mounts, welds, padding and harness anchors are estimates.
+
+The model leaves the floor in front of the co-driver’s seat clear, as seen in [Auriol’s Rally Argentina car](https://www.lmpcars.com/image/img_0580.jpg). [FIA Appendix J, Article 253 §7 (1992)](https://historicdb.fia.com/sites/default/files/regulations/1448546912/annexe_j_1992.pdf#page=14) required both a fixed fire suppression system and a hand-held extinguisher accessible to both crew members. The rules left the mounting positions open. The model omits the bottles because their locations in No. 4 remain unconfirmed.
 
 | [Handbrake and gear lever](https://voimix.github.io/lancia-delta-integrale/#handbrake) | [Cockpit](previews/door.png) |
 | --- | --- |
@@ -117,7 +121,7 @@ python -m playwright install chromium
 python tests/check_viewer.py
 ```
 
-Pass `--rebuilt` to either test script to check `build/` instead of `model/`. The geometry test checks the embedded GLB, packed texture contents, panel motion, hood and mirror clearance, headlight and bumper profiles, sightlines through the grille and bumper screens, rear panel profiles, bumper seams, wheel openings and both levers on the transmission tunnel. It also checks that the cage forms one connected assembly, that its feet meet the floor and that both doors clear the tubes throughout the sampled motion. The browser test covers a desktop window and an emulated touch viewport, including both direct links to the roll cage. Pass `--url http://127.0.0.1:8000/` to `tests/check_viewer.py` to test the hosted build instead. Set `CHROMIUM_PATH` to select an existing Chromium executable.
+Pass `--rebuilt` to either test script to check `build/` instead of `model/`. The geometry test checks the embedded GLB, packed texture contents, panel motion, hood and mirror clearance, headlight and bumper profiles, sightlines through the grille and bumper screens, rear panel profiles, bumper seams, wheel openings, co-driver footwell clearance and both levers on the transmission tunnel. It also checks that the cage forms one connected assembly, that its feet meet the floor and that both doors clear the tubes throughout the sampled motion. The browser test covers a desktop window and an emulated touch viewport, including both direct links to the roll cage. Pass `--url http://127.0.0.1:8000/` to `tests/check_viewer.py` to test the hosted build instead. Set `CHROMIUM_PATH` to select an existing Chromium executable.
 
 To render an inspection set from a rebuilt scene, run `python blender/study.py rebuilt full hero bumper rearQuarter cage cageR cageFoot handbrake mounted mirrorProfile cornerL driver panel door console`. Images are written to `build/previews/`.
 

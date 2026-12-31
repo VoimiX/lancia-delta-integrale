@@ -36,17 +36,7 @@ group('09   /   Shift linkage and safety equipment')
 exec((P/'tunnel.inc').read_text(encoding='utf-8-sig'))
 knob=material('Selector • polished resin','131417',.19,.25,coat=.36)
 tunnel_controls(brushed,knurl,knob)
-# Red extinguisher secured in two cradles ahead of the passenger seat.
-c=V((-.307,.367,.365))
-block('Fire bottle tray',c-.059*ez,(.118,.361,.025),steel,.006)
-spin('Fire bottle',c,ey,[(.021,-.177),(.046,-.168),(.054,-.15),(.055,.148),(.052,.161),(.032,.175)],scarlet,56,True,True)
-for d in [-.122,.122]:
-    cyl('Fire bottle • clamp',c+d*ey,ey,.057,.022,brushed,48,.001)
-    block('Fire bottle • catch',c+d*ey+.055*ez,(.037,.028,.009),steel,.002)
-cyl('Bottle valve',c-.187*ey,ey,.016,.047,gold,16)
-cap(c-.193*ey+.016*ez,ez,.012)
-decal('fire',c+.0551*ez,.184*ey,-.023*ex)
-flex('Fire line',[(-.307,.158,.365),(-.314,.116,.367),(-.453,.108,.358),(-.755,.108,.355)],.005,trim)
+
 # Pace notes with binder rings on a detachable board.
 R=Euler((0,-.15,0)).to_matrix()
 q=V((.02,.345,.512))

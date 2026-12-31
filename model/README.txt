@@ -75,7 +75,7 @@ example, open Delta-Integrale-Martini.html#cage to see the driver's side.
 Model files
 ===========
 
-The car contains 682,279 faces in Blender and 1,337,304 triangles in
+The car contains 681,828 faces in Blender and 1,336,162 triangles in
 the GLB and browser viewer. These counts exclude the studio.
 
 The browser draws the car in real time with Three.js and WebGL 2. Vertex
@@ -122,6 +122,18 @@ https://historicdb.fia.com/node/62058
 https://historicdb.fia.com/sites/default/files/car_attachment/1731518401/homologation_form_number_5448_group_a.pdf#page=131
 https://www.lmpcars.com/image/img_0516.jpg
 https://www.lmpcars.com/image/img_0519.jpg
+
+Co-driver's footwell
+--------------------
+
+The clear floor in front of the co-driver's seat follows the 1992 Rally
+Argentina car. FIA Appendix J, Article 253, section 7 required Group A
+rally cars to have a fixed fire suppression system and at least one
+hand-held extinguisher within easy reach of both crew members. The rules
+did not specify mounting positions. The model omits the bottles because
+their locations in the Monte-Carlo car remain unconfirmed.
+https://www.lmpcars.com/image/img_0580.jpg
+https://historicdb.fia.com/sites/default/files/regulations/1448546912/annexe_j_1992.pdf#page=14
 
 Handbrake and gear lever
 ------------------------

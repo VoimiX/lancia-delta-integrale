@@ -253,6 +253,13 @@ decal('intercom',(-.36,.42,.699),ey*.141,ez*.028)
 flex('Map • flexible stem',[(-.45,.541,.727),(-.389,.544,.739),(-.336,.538,.793),(-.300,.49,.79),(-.295,.468,.765)],.006,blk)
 cyl('Map • reading light',(-.294,.468,.748),ez,.021,.044,steel,40,.004)
 cyl('Map • diffuser',(-.294,.468,.725),ez,.018,.004,matte)
+# Keep the intercom leads under the tripmeter and feed them into the
+# side of the centre stack. Neither lead crosses the co-driver's legs.
 for i in range(2):
-    line('Intercom • coil',[(x+.007*cos(a),y+.007*sin(a),.642-a*.0014) for a in seq(0,22*pi,208) for x,y in [(-.366,.300+i*.223)]],.0024,trim)
-    flex('Intercom cable',[(-.359,.300+i*.223,.545),(-.368,.276+i*.217,.419),(-.245,.113,.335),(.1,.112,.328)],.0035,trim)
+    x,y=-.378-i*.049,.339+i*.165
+    cyl('Intercom • socket',(x,y+.011,.5515),ez,.006,.014,knurl,20,.001)
+    flex('Intercom • lead',[(x,y+.011,.546),(x+.003,y+.009,.539),(x+.007,y,.537)],.0024,trim)
+    line('Intercom • coil',[(x+.007*cos(a),y-a*.0014,.537+.007*sin(a)) for a in seq(0,22*pi,208)],.0024,trim)
+    end=y-22*pi*.0014
+    flex('Intercom • lead',[(x+.007,end,.537),(x+.001,end-.018,.537),
+          (x-.012,end-.038,.539),(-.449-.036*i,.132,.557),(-.456-.036*i,.089,.568)],.0024,trim)
